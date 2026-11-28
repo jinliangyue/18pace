@@ -113,6 +113,11 @@
       -webkit-backdrop-filter: saturate(180%) blur(14px);
       border-bottom: 1px solid var(--color-border-subtle);
     }
+    /* Mobile hardening · kill the phantom horizontal overflow + give the edge air */
+    @media (max-width: 900px) {
+      html, body { overflow-x: hidden; }
+      .container { padding-left: 16px; padding-right: 16px; }
+    }
     .v4-nav-inner {
       display: flex;
       align-items: center;
@@ -321,6 +326,69 @@
       color: #FFFFFF;
     }
 
+    /* Next step · the hero must hand off to a tool, not end at the number */
+    .v7-next {
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid #D9E6EF;
+      max-width: 580px;
+    }
+    .v7-next-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: #102A43;
+      opacity: 0.45;
+      margin: 0 0 12px;
+    }
+    .v7-next-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .v7-next-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 13px;
+      background: #FFFFFF;
+      border: 1px solid #D9E6EF;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #102A43;
+      text-decoration: none;
+      transition: border-color 160ms ease, color 160ms ease;
+    }
+    .v7-next-link:hover {
+      border-color: #42A5E8;
+      color: #42A5E8;
+    }
+    .v7-next-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 600;
+      opacity: 0.4;
+      letter-spacing: 0.06em;
+    }
+    .v7-next-arrow {
+      color: #42A5E8;
+      font-weight: 700;
+    }
+    .v7-next-link.is-primary {
+      background: #102A43;
+      border-color: #102A43;
+      color: #FFFFFF;
+    }
+    .v7-next-link.is-primary:hover {
+      background: #0B1E30;
+      border-color: #0B1E30;
+      color: #FFFFFF;
+    }
+    .v7-next-link.is-primary .v7-next-num { opacity: 0.55; }
+    .v7-next-link.is-primary .v7-next-arrow { color: #42A5E8; }
+
     /* =================================================== */
     /* =================================================== */
     /* Hero right · V7 RESULT · 5:13 is the only answer     */
@@ -380,7 +448,7 @@
     /* Timeline · supporting information only (cannot compete with 5:13) */
     .v7-timeline {
       position: relative;
-      padding: 24px 0 12px;
+      padding: 24px 28px 12px;
     }
     .v7-timeline-track {
       position: relative;
@@ -447,13 +515,9 @@
       .v7-result-pace-num { font-size: 88px; }
       .v7-result-pace-unit { font-size: 16px; margin-left: 6px; }
       .v7-result-context { font-size: 11px; margin-bottom: 28px; }
-      .v7-timeline { padding: 20px 0 8px; }
-      .v7-timeline-track {
-        max-width: calc(100% - 44px);
-        margin-right: 22px;
-        padding-left: 22px;
-        padding-right: 22px;
-      }
+      .v7-timeline { padding: 20px 24px 8px; }
+      .v7-next { margin-top: 26px; padding-top: 16px; }
+      .v7-next-link { font-size: 12px; padding: 7px 11px; }
       .v7-stop-time { font-size: 9px; top: 16px; }
       .v7-stop-km { font-size: 9px; top: -16px; }
       .v7-stop-dot { width: 5px; height: 5px; border-width: 1px; }
@@ -461,10 +525,6 @@
         width: 7px; height: 7px;
         box-shadow: 0 0 0 3px rgba(66, 165, 232, 0.18);
       }
-    }
-        box-shadow: 0 0 0 4px rgba(56, 169, 232, 0.18);
-      }
-      .v5-race-axis { margin-top: 32px; font-size: 9px; }
     }
 
     /* =================================================== */
@@ -729,6 +789,107 @@
     .v4-race-stop.is-finish .v4-race-stop-quote {
       color: var(--color-accent);
       font-weight: 800;
+    }
+
+    /* =================================================== */
+    /* 04B · PRINTABLE PACE BAND                           */
+    /* the promise in the title tag, delivered above the fold of the tools */
+    /* =================================================== */
+    .v4-band {
+      padding: 96px 0;
+      background: #FFFFFF;
+      border-top: 1px solid #E3EDF4;
+    }
+    @media (min-width: 1024px) { .v4-band { padding: 120px 0; } }
+    .v4-band-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: #42A5E8;
+      margin: 0 0 16px;
+    }
+    .v4-band-headline {
+      font-size: clamp(28px, 3vw, 40px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: #102A43;
+      margin: 0 0 12px;
+      max-width: 640px;
+    }
+    .v4-band-sub {
+      font-size: 14px;
+      color: #607080;
+      margin: 0 0 32px;
+      max-width: 560px;
+    }
+    .v4-band-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: #D9E6EF;
+      border: 1px solid #D9E6EF;
+      max-width: 780px;
+    }
+    .v4-band-cell {
+      background: #FFFFFF;
+      padding: 10px 10px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .v4-band-km {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #92A4B2;
+    }
+    .v4-band-time {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      font-weight: 600;
+      color: #102A43;
+      font-variant-numeric: tabular-nums;
+    }
+    @media (min-width: 700px) {
+      .v4-band-grid { grid-template-columns: repeat(7, 1fr); }
+    }
+    .v4-band-cell.is-finish {
+      grid-column: 1 / -1;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 12px;
+      background: #102A43;
+    }
+    .v4-band-cell.is-finish .v4-band-km { color: #8FB8D8; }
+    .v4-band-cell.is-finish .v4-band-time { color: #FFFFFF; }
+    .v4-band-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+    .v4-band-btn {
+      padding: 12px 20px;
+      background: #102A43;
+      color: #FFFFFF;
+      border: 1px solid #102A43;
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 160ms ease;
+    }
+    .v4-band-btn:hover { background: #0B1E30; }
+    .v4-band-note {
+      font-size: 12px;
+      color: #607080;
+      font-variant-numeric: tabular-nums;
     }
 
     /* =================================================== */
@@ -1043,7 +1204,9 @@
     /* =================================================== */
     @media print {
       body { background: white; color: black; font-size: 12pt; }
-      .v4-nav, .v4-hero-cta, .v4-final-cta, .v4-tools, .v4-brand, .v4-final, footer, .no-print { display: none !important; }
+      .v4-nav, .v7-hero, .v4-plan, .v4-race, .v4-tools, .v4-brand, .v4-final, .v7-next, footer, .no-print { display: none !important; }
+      .v4-band { padding: 0; border-top: 0; }
+      .v4-band-grid { max-width: none; border-color: #999; }
     }
     </style>
 </head>
@@ -1125,6 +1288,16 @@
                         <button type="button" data-time="2:00:0" onclick="setTime(2,0,0)">2:00</button>
                         <button type="button" data-time="2:10:0" onclick="setTime(2,10,0)">2:10</button>
                     </div>
+
+                    <div class="v7-next">
+                        <p class="v7-next-label">Next step</p>
+                        <div class="v7-next-links">
+                            <a class="v7-next-link is-primary" href="/training-plan" data-cta="hero_plan"><span class="v7-next-num">01</span>12-Week Plan<span class="v7-next-arrow">→</span></a>
+                            <a class="v7-next-link" href="/heart-rate-zones" data-cta="hero_zones"><span class="v7-next-num">02</span>HR Zones<span class="v7-next-arrow">→</span></a>
+                            <a class="v7-next-link" href="/gel-nutrition" data-cta="hero_gels"><span class="v7-next-num">03</span>Gel Timing<span class="v7-next-arrow">→</span></a>
+                            <a class="v7-next-link" href="/treadmill-pace" data-cta="hero_treadmill"><span class="v7-next-num">04</span>Treadmill<span class="v7-next-arrow">→</span></a>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- Right · RESULT · 5:13 is the only answer -->
@@ -1161,7 +1334,7 @@
                             <div class="v7-stop" style="left: 85.3%;">
                                 <span class="v7-stop-km">18</span>
                                 <span class="v7-stop-dot"></span>
-                                <span class="v7-stop-time" data-cp="18">1:31:40</span>
+                                <span class="v7-stop-time" data-cp="18">1:33:50</span>
                             </div>
                             <div class="v7-stop is-finish" style="left: 100%;">
                                 <span class="v7-stop-km">21.1</span>
@@ -1278,6 +1451,24 @@
     </section>
 
     <!-- ============================================ -->
+    <!-- 04B · PRINTABLE PACE BAND                     -->
+    <!-- ============================================ -->
+    <section class="v4-band" id="pace-band">
+        <div class="container">
+            <p class="v4-band-eyebrow">Printable Pace Band</p>
+            <h2 class="v4-band-headline">21 splits. Print it. Tape it to your wrist.</h2>
+            <p class="v4-band-sub">Every kilometer of your race, from your target finish. No signup, no app, no watch needed on race day.</p>
+
+            <div class="v4-band-grid" id="bandGrid" aria-label="Per kilometer split table"></div>
+
+            <div class="v4-band-actions">
+                <button type="button" class="v4-band-btn no-print" data-cta="band_print" onclick="window.print()">Print my pace band</button>
+                <span class="v4-band-note" id="bandMeta">1:50:00 finish · 5:13 / km · 21.1 km</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
     <!-- 05 · TOOLS FOR THE RACE · editorial list     -->
     <!-- ============================================ -->
     <section class="v4-tools" id="tools">
@@ -1295,16 +1486,8 @@
                     </a>
                 </li>
                 <li class="v4-tool-row">
-                    <a href="/training-plan" class="v4-tool-row-link" aria-label="Race Plan">
-                        <div class="v4-tool-row-num">02</div>
-                        <div class="v4-tool-row-title">Race Plan</div>
-                        <div class="v4-tool-row-desc">Build a structured 12-week training plan based on your time.</div>
-                        <div class="v4-tool-row-arrow">→</div>
-                    </a>
-                </li>
-                <li class="v4-tool-row">
                     <a href="/training-plan" class="v4-tool-row-link" aria-label="Training Plan">
-                        <div class="v4-tool-row-num">03</div>
+                        <div class="v4-tool-row-num">02</div>
                         <div class="v4-tool-row-title">Training Plan</div>
                         <div class="v4-tool-row-desc">12-week sub-1:50 schedule tailored to fragmented student schedules.</div>
                         <div class="v4-tool-row-arrow">→</div>
@@ -1312,7 +1495,7 @@
                 </li>
                 <li class="v4-tool-row">
                     <a href="/heart-rate-zones" class="v4-tool-row-link" aria-label="Heart Rate Zones">
-                        <div class="v4-tool-row-num">04</div>
+                        <div class="v4-tool-row-num">03</div>
                         <div class="v4-tool-row-title">Heart Rate Zones</div>
                         <div class="v4-tool-row-desc">Train by effort instead of pace. Karvonen or Fox formula.</div>
                         <div class="v4-tool-row-arrow">→</div>
@@ -1320,7 +1503,7 @@
                 </li>
                 <li class="v4-tool-row">
                     <a href="/gel-nutrition" class="v4-tool-row-link" aria-label="Gel and Nutrition">
-                        <div class="v4-tool-row-num">05</div>
+                        <div class="v4-tool-row-num">04</div>
                         <div class="v4-tool-row-title">Gel &amp; Nutrition</div>
                         <div class="v4-tool-row-desc">Race-day fueling timeline based on finish time and body weight.</div>
                         <div class="v4-tool-row-arrow">→</div>
@@ -1328,7 +1511,7 @@
                 </li>
                 <li class="v4-tool-row">
                     <a href="/treadmill-pace" class="v4-tool-row-link" aria-label="Treadmill Pace">
-                        <div class="v4-tool-row-num">06</div>
+                        <div class="v4-tool-row-num">05</div>
                         <div class="v4-tool-row-title">Treadmill Pace</div>
                         <div class="v4-tool-row-desc">Convert outdoor pace to treadmill speed with 1–2% incline.</div>
                         <div class="v4-tool-row-arrow">→</div>
@@ -1447,16 +1630,29 @@
         if (heroFinish) heroFinish.textContent = formatTimeLong(totalSeconds);
 
         // Hero strategy · race-line checkpoints (0/5/10/15/18/21.1)
-        const cps = document.querySelectorAll('.v4-strategy-checkpoint-time');
+        const cps = document.querySelectorAll('.v7-stop-time');
         cps.forEach(cp => {
             const k = parseFloat(cp.dataset.cp);
             if (isNaN(k)) return;
-            cp.textContent = formatTimeLong(pacePerKm * k);
+            cp.textContent = formatTimeLong(k >= 21.09 ? totalSeconds : Math.round(pacePerKm * k));
         });
 
         // Final CTA · pace
         const finalPace = document.getElementById('hero-pace-final');
         if (finalPace) finalPace.textContent = km;
+
+        // Printable pace band · 21 splits + finish
+        const band = document.getElementById('bandGrid');
+        if (band) {
+            let cells = '';
+            for (let k = 1; k <= 21; k++) {
+                cells += '<div class="v4-band-cell"><span class="v4-band-km">' + k + ' km</span><span class="v4-band-time">' + formatTimeLong(Math.round(pacePerKm * k)) + '</span></div>';
+            }
+            cells += '<div class="v4-band-cell is-finish"><span class="v4-band-km">Finish · 21.1 km</span><span class="v4-band-time">' + formatTimeLong(totalSeconds) + '</span></div>';
+            band.innerHTML = cells;
+        }
+        const bandMeta = document.getElementById('bandMeta');
+        if (bandMeta) bandMeta.textContent = formatTimeLong(totalSeconds) + ' finish · ' + km + ' / km · 21.1 km';
     }
 
     function formatTime(totalSeconds) {
@@ -1479,7 +1675,7 @@
         document.getElementById('seconds').value = s;
 
         const target = `${h}:${m}:${s}`;
-        document.querySelectorAll('.v4-hero-calc-quick button').forEach(btn => {
+        document.querySelectorAll('.v7-calc-quick button').forEach(btn => {
             btn.classList.toggle('is-active', btn.dataset.time === target);
         });
 
@@ -1503,7 +1699,7 @@
     const _origCalc = calculatePace;
     calculatePace = function() {
         ['hero-pace', 'hero-finish', 'hero-pace-final'].forEach(id => pulseV4(document.getElementById(id)));
-        document.querySelectorAll('.v4-strategy-checkpoint-time').forEach(el => pulseV4(el));
+        document.querySelectorAll('.v7-stop-time').forEach(el => pulseV4(el));
         _origCalc();
     };
 
@@ -1519,7 +1715,7 @@
 
     <!-- Google tag (gtag.js) -->
     <div style="display:none">
-    <script async src="https://www.googletemanager.com/gtag/js?id=G-W24L7KH2YL"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-W24L7KH2YL"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
@@ -1527,5 +1723,17 @@
       gtag('config', 'G-W24L7KH2YL');
     </script>
     </div>
+
+    <!-- CTA attribution · which hero hand-off actually gets clicked -->
+    <script>
+    document.addEventListener('click', function (e) {
+      var link = e.target.closest ? e.target.closest('[data-cta]') : null;
+      if (!link || typeof gtag !== 'function') return;
+      gtag('event', 'cta_click', {
+        cta_id: link.getAttribute('data-cta'),
+        link_url: link.getAttribute('href')
+      });
+    });
+    </script>
 </body>
 </html>
