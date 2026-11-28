@@ -6,34 +6,77 @@
 <meta name="robots" content="noindex, nofollow">
 <title>18pace · The Descent (concept)</title>
 <meta name="description" content="Scroll-driven concept: dive through the half marathon.">
+<link rel="preload" as="image" href="/assets/img/ocean/sea.webp">
+<!-- plates: Pexels license, free commercial use. sea 36471634 / rays 39109568 / chop 38541144 -->
 <style>
   :root {
     --ink: #0B1E30;
     --accent: #42A5E8;
     --light: #7FD3F7;
-    --paper: #F7FAFC;
     --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: auto; }
   body {
     margin: 0;
-    background: #061726;
+    background: #04121e;
     color: #fff;
     font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     -webkit-font-smoothing: antialiased;
   }
-  #sea {
+
+  .stage {
     position: fixed;
     inset: 0;
-    width: 100%;
-    height: 100%;
-    display: block;
     z-index: 0;
+    overflow: hidden;
+    background: #04121e;
   }
+  .plate {
+    position: absolute;
+    left: -5%; top: -5%;
+    width: 110%; height: 110%;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: 50% 50%;
+    opacity: 0;
+    transform: translateZ(0);
+    will-change: transform, opacity, filter;
+    backface-visibility: hidden;
+  }
+  .plate--sea { background-image: url(/assets/img/ocean/sea.webp); background-position: 50% 62%; opacity: 1; }
+  .plate--rays { background-image: url(/assets/img/ocean/rays.webp); background-position: 54% 24%; }
+  .plate--chop { background-image: url(/assets/img/ocean/chop.webp); background-position: 50% 50%; mix-blend-mode: overlay; }
+  .glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(110% 60% at 72% 6%, rgba(255, 240, 209, 0.72), rgba(255, 238, 205, 0.20) 32%, rgba(255, 238, 205, 0) 60%);
+    opacity: 0;
+    mix-blend-mode: screen;
+    pointer-events: none;
+  }
+  .tint {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(6, 34, 54, 0.25) 0%, rgba(3, 15, 27, 0.92) 100%);
+    opacity: 0.05;
+    pointer-events: none;
+  }
+  .scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(2, 10, 18, 0) 46%, rgba(2, 10, 18, 0.22) 72%, rgba(2, 10, 18, 0.52) 100%);
+    pointer-events: none;
+  }
+  .vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(125% 95% at 50% 44%, rgba(0, 0, 0, 0) 40%, rgba(1, 7, 12, 0.50) 100%);
+    pointer-events: none;
+  }
+
   .scroll-space { height: 560vh; }
 
-  /* HUD */
   .hud {
     position: fixed;
     z-index: 6;
@@ -70,7 +113,6 @@
   .hud-depth { min-width: 128px; }
   .hud-sep { font-style: normal; }
 
-  /* Chapters */
   .chapter {
     position: fixed;
     z-index: 4;
@@ -81,7 +123,36 @@
     pointer-events: none;
   }
   .chapter[data-active="1"] { pointer-events: auto; }
-  .chapter--surface { bottom: 46vh; }
+  .chapter--surface { bottom: 19vh; }
+  .chapter-inner { max-width: 1040px; margin: 0 auto; }
+  .chapter-label {
+    color: var(--light);
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    margin: 0 0 14px;
+    text-shadow: 0 1px 16px rgba(2, 10, 18, 0.55);
+  }
+  .chapter h2 {
+    color: #fff;
+    font-size: clamp(30px, 3.9vw, 58px);
+    font-weight: 800;
+    letter-spacing: -0.038em;
+    line-height: 0.98;
+    margin: 0 0 18px;
+    max-width: 17ch;
+    text-shadow: 0 2px 34px rgba(2, 10, 18, 0.5);
+  }
+  .chapter p {
+    font-size: clamp(14px, 0.95vw, 16px);
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.8);
+    max-width: 40ch;
+    margin: 0;
+    text-shadow: 0 1px 18px rgba(2, 10, 18, 0.55);
+  }
   .chapter-stats {
     display: flex;
     flex-wrap: wrap;
@@ -91,55 +162,20 @@
     font-size: 11px;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--mute, rgba(255, 255, 255, 0.76));
+    color: rgba(255, 255, 255, 0.72);
+    text-shadow: 0 1px 14px rgba(2, 10, 18, 0.6);
   }
-  .chapter-stats b { color: var(--fg, #fff); font-weight: 600; }
-  .scrim {
-    position: fixed;
-    left: 0; right: 0; bottom: 0;
-    height: 46vh;
-    z-index: 3;
-    pointer-events: none;
-    background: linear-gradient(to top, rgba(3, 12, 20, 0.55), rgba(3, 12, 20, 0));
-  }
-  .chapter-inner { max-width: 1180px; margin: 0 auto; }
-  .chapter-label {
-    color: var(--accent-c, #7FD3F7);
-    font-family: var(--mono);
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.24em;
-    text-transform: uppercase;
-    margin: 0 0 14px;
-  }
-  .chapter h2 {
-    color: var(--fg, #fff);
-    font-size: clamp(34px, 5.6vw, 82px);
-    font-weight: 800;
-    letter-spacing: -0.04em;
-    line-height: 0.96;
-    margin: 0 0 18px;
-    max-width: 17ch;
-    text-shadow: var(--sh, none);
-  }
-  .chapter p {
-    font-size: clamp(14px, 1.15vw, 16px);
-    line-height: 1.6;
-    color: var(--mute, rgba(255, 255, 255, 0.76));
-    max-width: 40ch;
-    margin: 0;
-    text-shadow: var(--sh2, none);
-  }
+  .chapter-stats b { color: #fff; font-weight: 600; }
   .chapter .big {
-    color: var(--fg, #fff);
+    color: #fff;
     font-family: var(--mono);
     font-size: clamp(28px, 4vw, 44px);
     font-weight: 600;
     letter-spacing: -0.03em;
     margin: 0 0 14px;
+    text-shadow: 0 2px 30px rgba(2, 10, 18, 0.55);
   }
 
-  /* CTA */
   .cta {
     display: inline-flex;
     align-items: center;
@@ -149,21 +185,20 @@
     border-radius: 6px;
     background: #fff;
     color: var(--ink);
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.02em;
+    font-size: 14px;
+    font-weight: 600;
     text-decoration: none;
-    transition: transform 160ms ease, background 160ms ease;
+    box-shadow: 0 10px 30px rgba(2, 10, 18, 0.35);
+    transition: transform 180ms ease, box-shadow 180ms ease;
   }
-  .cta:hover { background: var(--light); transform: translateY(-1px); }
+  .cta:hover { transform: translateY(-2px); box-shadow: 0 16px 36px rgba(2, 10, 18, 0.4); }
   .cta-arrow { font-family: var(--mono); }
 
-  /* Scroll hint */
   .hint {
     position: fixed;
     z-index: 5;
     left: 50%;
-    bottom: 26px;
+    bottom: 22px;
     transform: translateX(-50%);
     display: flex;
     flex-direction: column;
@@ -186,7 +221,6 @@
     50% { opacity: 1; transform: scaleY(1); transform-origin: top; }
   }
 
-  /* Depth rail */
   .rail {
     position: fixed;
     z-index: 5;
@@ -195,7 +229,7 @@
     transform: translateY(-50%);
     width: 1px;
     height: 190px;
-    background: var(--rail, rgba(255, 255, 255, 0.2));
+    background: rgba(255, 255, 255, 0.22);
   }
   .rail-fill {
     position: absolute;
@@ -212,20 +246,19 @@
     font-family: var(--mono);
     font-size: 8px;
     letter-spacing: 0.14em;
-    color: var(--rail-tick, rgba(255, 255, 255, 0.45));
+    color: rgba(255, 255, 255, 0.45);
     white-space: nowrap;
   }
 
   @media (max-width: 720px) {
     .rail { display: none; }
     .chapter { bottom: 12vh; padding: 0 20px; }
-    .chapter--surface { bottom: 40vh; }
+    .chapter--surface { bottom: 34vh; }
     .hud { left: 12px; right: 12px; top: 12px; }
-    .hud-pill { font-size: 8px; letter-spacing: 0.1em; padding: 7px 10px; gap: 7px; }
     .hud-sep { display: none; }
-    .rail { display: none; }
     .hud-depth { min-width: 0; }
-    .hud-pill { font-size: 9px; padding: 7px 11px; }
+    .hud-pill { font-size: 9px; letter-spacing: 0.12em; padding: 7px 11px; }
+    .plate--sea { background-position: 50% 58%; }
   }
   @media (prefers-reduced-motion: reduce) {
     .hint-line { animation: none; }
@@ -234,8 +267,15 @@
 </head>
 <body>
 
-<canvas id="sea" aria-hidden="true"></canvas>
-<div class="scrim" aria-hidden="true"></div>
+<div class="stage" aria-hidden="true">
+  <div class="plate plate--sea" id="plateSea"></div>
+  <div class="plate plate--rays" id="plateRays"></div>
+  <div class="plate plate--chop" id="plateChop"></div>
+  <div class="glow" id="glow"></div>
+  <div class="tint" id="tint"></div>
+  <div class="scrim"></div>
+  <div class="vignette"></div>
+</div>
 
 <div class="hud">
   <div class="hud-pill"><span class="hud-dot"></span><span class="hud-name">18pace<i class="hud-sep"> · the descent</i></span></div>
@@ -305,291 +345,94 @@
 
 <script>
 (function () {
-  var canvas = document.getElementById('sea');
-  var ctx = canvas.getContext('2d', { alpha: false });
+  var sea = document.getElementById('plateSea');
+  var rays = document.getElementById('plateRays');
+  var chop = document.getElementById('plateChop');
+  var glow = document.getElementById('glow');
+  var tint = document.getElementById('tint');
   var hudKm = document.getElementById('hudKm');
   var hudDepth = document.getElementById('hudDepth');
   var railFill = document.getElementById('railFill');
   var hint = document.getElementById('hint');
   var chapters = Array.prototype.slice.call(document.querySelectorAll('.chapter'));
-  var rail = document.querySelector('.rail');
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  var vw = 0, vh = 0, dpr = 1, lastHorizon = 0;
-  var target = 0, current = 0, frozen = null, raf = null, t0 = performance.now();
+  var target = 0, current = 0, frozen = null, raf = null;
+  var last = {};
 
-  var particles = [];
-  function seedParticles() {
-    particles = [];
-    var n = window.innerWidth < 720 ? 70 : 130;
-    for (var i = 0; i < n; i++) {
-      particles.push({
-        x: Math.random(),
-        y: Math.random(),
-        r: 0.4 + Math.random() * 1.5,
-        v: 0.15 + Math.random() * 0.55,
-        a: 0.08 + Math.random() * 0.26,
-        ph: Math.random() * Math.PI * 2
-      });
-    }
+  function clamp01(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+  function ease(a, b, x) {
+    var t = clamp01((x - a) / (b - a));
+    return t * t * (3 - 2 * t);
   }
-
-  var beam = null;
-  function buildBeam() {
-    var bw = 256, bh = 512;
-    beam = document.createElement('canvas');
-    beam.width = bw; beam.height = bh;
-    var bx = beam.getContext('2d');
-    var v = bx.createLinearGradient(0, 0, 0, bh);
-    v.addColorStop(0, 'rgba(226,246,255,0.95)');
-    v.addColorStop(0.35, 'rgba(222,242,255,0.45)');
-    v.addColorStop(1, 'rgba(210,236,255,0)');
-    bx.fillStyle = v;
-    bx.fillRect(0, 0, bw, bh);
-    var h = bx.createLinearGradient(0, 0, bw, 0);
-    h.addColorStop(0, 'rgba(0,0,0,0)');
-    h.addColorStop(0.5, 'rgba(0,0,0,1)');
-    h.addColorStop(1, 'rgba(0,0,0,0)');
-    bx.globalCompositeOperation = 'destination-in';
-    bx.fillStyle = h;
-    bx.fillRect(0, 0, bw, bh);
-  }
-
-  function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    vw = window.innerWidth;
-    vh = window.innerHeight;
-    canvas.width = Math.round(vw * dpr);
-    canvas.height = Math.round(vh * dpr);
-    canvas.style.width = vw + 'px';
-    canvas.style.height = vh + 'px';
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    buildBeam();
-  }
-
-  // progress 0..1 -> dive 0..1..0 (down to the wall, back up at the finish)
   function dive(p) {
-    var down = 0.74;
-    if (p <= down) {
-      var x = p / down;
-      return x * x * (3 - 2 * x);          // smoothstep down
-    }
-    var y = (p - down) / (1 - down);
-    return 1 - y * y * (3 - 2 * y);        // smoothstep up
+    return ease(0, 0.72, p) * (1 - ease(0.78, 0.97, p));
   }
 
-  function mix(a, b, t) {
-    return [
-      Math.round(a[0] + (b[0] - a[0]) * t),
-      Math.round(a[1] + (b[1] - a[1]) * t),
-      Math.round(a[2] + (b[2] - a[2]) * t)
-    ];
-  }
-  function rgb(c, alpha) {
-    return alpha === undefined
-      ? 'rgb(' + c[0] + ',' + c[1] + ',' + c[2] + ')'
-      : 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + alpha + ')';
+  function readProgress() {
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - window.innerHeight;
+    return max > 0 ? clamp01(window.scrollY / max) : 0;
   }
 
-  function draw(now) {
-    var time = (now - t0) / 1000;
-    var d = dive(current);
-
-    var HORIZON = vh * (0.62 - 1.42 * d);
-    lastHorizon = HORIZON;
-    if (rail) {
-      var onSky = skyA > 0.62;
-      rail.style.setProperty('--rail', onSky ? 'rgba(16,42,67,0.22)' : 'rgba(255,255,255,0.2)');
-      rail.style.setProperty('--rail-tick', onSky ? 'rgba(16,42,67,0.55)' : 'rgba(255,255,255,0.45)');
-    }
-    var skyA = Math.max(0, Math.min(1, 1 - (d - 0.02) / 0.10));   // 1 above water, 0 once under
-    // near the surface the sky wins again, so the last chapter reads as a cover
-    skyA = Math.max(skyA, Math.max(0, Math.min(1, (HORIZON - vh * 0.30) / (vh * 0.25))));
-
-    var topC = mix([122, 199, 233], [16, 56, 86], d);
-    var midC = mix([32, 122, 175], [9, 36, 57], d);
-    var botC = mix([16, 84, 128], [4, 17, 28], d);
-
-    // ---- water fills the frame; the sky is painted over it above the line ----
-    var water = ctx.createLinearGradient(0, Math.min(HORIZON, 0), 0, vh);
-    water.addColorStop(0, rgb(topC));
-    water.addColorStop(0.55, rgb(midC));
-    water.addColorStop(1, rgb(botC));
-    ctx.fillStyle = water;
-    ctx.fillRect(0, 0, vw, vh);
-
-    // ---- sky (only while the camera is still above the water) ----
-    if (skyA > 0.001 && HORIZON > 0) {
-      ctx.save();
-      ctx.globalAlpha = skyA;
-      var sky = ctx.createLinearGradient(0, 0, 0, HORIZON);
-      sky.addColorStop(0, '#EAF4FF');
-      sky.addColorStop(0.55, '#CFE7FA');
-      sky.addColorStop(1, '#BFDCF3');
-      ctx.fillStyle = sky;
-      ctx.fillRect(0, 0, vw, HORIZON);
-
-      var sx = vw * 0.74, sy = HORIZON * 0.34;
-      var g = ctx.createRadialGradient(sx, sy, 0, sx, sy, Math.max(vw, vh) * 0.42);
-      g.addColorStop(0, 'rgba(255,252,240,0.95)');
-      g.addColorStop(0.16, 'rgba(255,248,228,0.55)');
-      g.addColorStop(0.42, 'rgba(226,241,252,0.18)');
-      g.addColorStop(1, 'rgba(226,241,252,0)');
-      ctx.fillStyle = g;
-      ctx.fillRect(0, 0, vw, HORIZON);
-      ctx.restore();
-    }
-
-    // ---- looking up at the surface from underneath ----
-    if (skyA < 0.999 && HORIZON > -vh * 0.35) {
-      var upA = (1 - skyA) * Math.max(0, 1 + HORIZON / (vh * 0.35)) * (1 - d * 0.5);
-      if (upA > 0.01) {
-        // snell window: the bright cone of sky seen through the surface
-        var wx = vw * 0.60;
-        var win = ctx.createRadialGradient(wx, HORIZON, 0, wx, HORIZON + vh * 0.06, vh * 0.95);
-        win.addColorStop(0, 'rgba(224,248,255,' + (0.30 * upA) + ')');
-        win.addColorStop(0.22, 'rgba(176,230,252,' + (0.16 * upA) + ')');
-        win.addColorStop(0.58, 'rgba(120,196,235,' + (0.05 * upA) + ')');
-        win.addColorStop(1, 'rgba(90,170,215,0)');
-        ctx.fillStyle = win;
-        ctx.fillRect(0, 0, vw, vh);
-
-        // caustics: thin bright curves riding the surface, not a bar
-        ctx.save();
-        ctx.lineWidth = 1.2;
-        for (var c = 0; c < 6; c++) {
-          var cy = HORIZON + 6 + c * vh * 0.029;
-          ctx.beginPath();
-          for (var cxx = 0; cxx <= vw + 8; cxx += 8) {
-            var cyy = cy
-              + Math.sin(cxx * 0.006 + time * 0.55 + c * 1.7) * (5 - c * 0.55)
-              + Math.sin(cxx * 0.017 - time * 0.8 + c) * 2.2;
-            if (cxx === 0) ctx.moveTo(cxx, cyy); else ctx.lineTo(cxx, cyy);
-          }
-          ctx.strokeStyle = 'rgba(236,252,255,' + (upA * 0.19 * (1 - c / 6) * (1 - c / 6)) + ')';
-          ctx.stroke();
-        }
-        ctx.restore();
-      }
-    }
-
-    // ---- horizon haze + sun glitter (only above water) ----
-    if (skyA > 0.02 && HORIZON > 0) {
-      ctx.save();
-      ctx.globalAlpha = skyA;
-      var hz = ctx.createLinearGradient(0, HORIZON - vh * 0.10, 0, HORIZON + vh * 0.05);
-      hz.addColorStop(0, 'rgba(255,255,255,0)');
-      hz.addColorStop(0.66, 'rgba(240,250,255,0.5)');
-      hz.addColorStop(1, 'rgba(240,250,255,0)');
-      ctx.fillStyle = hz;
-      ctx.fillRect(0, HORIZON - vh * 0.10, vw, vh * 0.15);
-
-      var gx = vw * 0.74;
-      ctx.save();
-      ctx.translate(gx, HORIZON + vh * 0.03);
-      ctx.scale(0.16, 1);
-      var sunPath = ctx.createRadialGradient(0, 0, 0, 0, 0, vh * 0.34);
-      sunPath.addColorStop(0, 'rgba(255,250,230,0.5)');
-      sunPath.addColorStop(0.32, 'rgba(255,248,224,0.2)');
-      sunPath.addColorStop(1, 'rgba(255,248,224,0)');
-      ctx.fillStyle = sunPath;
-      ctx.beginPath();
-      ctx.arc(0, 0, vh * 0.34, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-      ctx.restore();
-    }
-
-    // ---- wave line: crisp above water, gone under it ----
-    if (skyA > 0.02 && HORIZON > -40 && HORIZON < vh + 40) {
-      ctx.save();
-      ctx.globalAlpha = skyA;
-      ctx.beginPath();
-      var stepX = Math.max(6, vw / 180);
-      for (var x = 0; x <= vw + stepX; x += stepX) {
-        var y = HORIZON
-          + Math.sin(x * 0.0075 + time * 0.9) * 3.4
-          + Math.sin(x * 0.019 - time * 1.4) * 1.7
-          + Math.sin(x * 0.041 + time * 2.1) * 0.8;
-        if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-      }
-      ctx.strokeStyle = 'rgba(255,255,255,0.85)';
-      ctx.lineWidth = 1.6;
-      ctx.stroke();
-      ctx.restore();
-    }
-
-    // ---- light shafts: a pre-rendered soft beam, drawn as an image ----
-    if (d > 0.05 && HORIZON > -vh * 0.6 && beam) {
-      var rayA = (0.10 + 0.26 * Math.sin(Math.min(1, d * 1.4) * Math.PI)) * (0.4 + 0.6 * (1 + Math.min(0, HORIZON) / (vh * 0.6)));
-      var topY = Math.max(HORIZON, -20);
-      for (var i = 0; i < 4; i++) {
-        var rx = vw * (0.10 + i * 0.23) + Math.sin(time * 0.22 + i * 1.7) * 24;
-        var rw = vw * (0.20 + (i % 2) * 0.10);
-        ctx.globalAlpha = rayA * (0.55 + 0.45 * Math.abs(Math.cos(time * 0.18 + i)));
-        ctx.drawImage(beam, rx, topY, rw, (vh - topY) * 1.05);
-      }
-      ctx.globalAlpha = 1;
-    }
-
-    // ---- particles ----
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(0, Math.max(HORIZON, 0), vw, Math.max(0, vh - Math.max(HORIZON, 0)));
-    ctx.clip();
-    for (var k = 0; k < particles.length; k++) {
-      var q = particles[k];
-      q.y -= (0.00045 + q.v * 0.0016) * (0.5 + d * 1.9);
-      q.x += Math.sin(time * 0.4 + q.ph) * 0.00022;
-      if (q.y < 0) { q.y = 1.02; q.x = Math.random(); }
-      if (q.x < -0.02) q.x = 1.02;
-      if (q.x > 1.02) q.x = -0.02;
-      var px = q.x * vw;
-      var py = Math.max(HORIZON, 0) + q.y * Math.max(0, vh - Math.max(HORIZON, 0));
-      ctx.beginPath();
-      ctx.arc(px, py, q.r * (1 - d * 0.25), 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(214,240,255,' + (q.a * (0.5 + d * 0.45)) + ')';
-      ctx.fill();
-    }
-    ctx.restore();
-
-    // ---- depth tint + vignette ----
-    if (d > 0.02) {
-      ctx.fillStyle = 'rgba(3,12,20,' + (d * 0.16) + ')';
-      ctx.fillRect(0, 0, vw, vh);
-    }
-    var vg = ctx.createRadialGradient(vw * 0.5, vh * 0.45, Math.min(vw, vh) * 0.22, vw * 0.5, vh * 0.5, Math.max(vw, vh) * 0.82);
-    vg.addColorStop(0, 'rgba(2,10,18,0)');
-    vg.addColorStop(1, 'rgba(2,8,14,' + (0.16 + d * 0.32) + ')');
-    ctx.fillStyle = vg;
-    ctx.fillRect(0, 0, vw, vh);
+  function onScroll() {
+    if (frozen !== null) return;
+    target = readProgress();
   }
 
-  function frame(now) {
-    if (frozen === null) current += (target - current) * (reduced ? 1 : 0.075);
-    if (Math.abs(target - current) < 0.0004) current = target;
-    draw(now);
-    syncUI();
-    raf = requestAnimationFrame(frame);
+  function setOpacity(el, v) {
+    if (!last[el.id]) last[el.id] = {};
+    var r = Math.round(v * 1000) / 1000;
+    if (last[el.id].o !== r) { el.style.opacity = r; last[el.id].o = r; }
+  }
+  function setTransform(el, v) {
+    if (!last[el.id]) last[el.id] = {};
+    if (last[el.id].t !== v) { el.style.transform = v; last[el.id].t = v; }
+  }
+  function setFilter(el, v) {
+    if (!last[el.id]) last[el.id] = {};
+    if (last[el.id].f !== v) { el.style.filter = v; last[el.id].f = v; }
+  }
+
+  function paint(p, t) {
+    var drift = Math.sin(t * 0.00006);
+    var drift2 = Math.cos(t * 0.000043);
+
+    var seaIn = ease(0.76, 0.90, p);
+    var seaOut = ease(0.07, 0.21, p);
+    setOpacity(sea, Math.max(1 - seaOut, seaIn));
+    var seaScale = 1.02 + 0.05 * ease(0, 0.22, p) + 0.10 * seaIn;
+    setTransform(sea, 'scale(' + seaScale.toFixed(4) + ') translate3d(' +
+      (drift * 0.9).toFixed(3) + '%,' + (-0.8 - 1.4 * seaIn + drift2 * 0.6).toFixed(3) + '%,0)');
+    setFilter(sea, 'brightness(' + (1.02 - 0.05 * seaIn).toFixed(3) + ') contrast(1.04) saturate(' + (1.04 + 0.08 * seaIn).toFixed(3) + ')');
+
+    var deep = ease(0.22, 0.80, p);
+    var raysOp = ease(0.10, 0.26, p) * (1 - ease(0.78, 0.90, p));
+    setOpacity(rays, raysOp);
+    var raysScale = 1.01 + 0.16 * ease(0.10, 0.88, p);
+    setTransform(rays, 'scale(' + raysScale.toFixed(4) + ') translate3d(' +
+      (drift2 * 1.1).toFixed(3) + '%,' + (-2.2 * deep + drift * 0.8).toFixed(3) + '%,0)');
+    setFilter(rays, 'brightness(' + (1.30 - 0.72 * deep).toFixed(3) +
+      ') saturate(' + (1.16 - 0.30 * deep).toFixed(3) +
+      ') hue-rotate(' + (-9 * deep).toFixed(1) + 'deg) contrast(' + (1 + 0.12 * deep).toFixed(3) + ')');
+
+    var chopOp = 0.50 * ease(0.46, 0.60, p) * (1 - ease(0.70, 0.82, p));
+    setOpacity(chop, chopOp);
+    setTransform(chop, 'scale(' + (1.02 + 0.05 * deep).toFixed(4) + ') translate3d(' + (drift * 1.4).toFixed(3) + '%,' + (drift2 * 1.2).toFixed(3) + '%,0)');
+
+    setOpacity(glow, 0.9 * ease(-0.02, 0.10, p) * (1 - ease(0.24, 0.48, p)) + 0.5 * seaIn);
+    setOpacity(tint, (0.04 + 0.34 * deep) * (1 - 0.92 * seaIn));
+
+    if (hint) hint.style.opacity = p < 0.03 ? '1' : '0';
   }
 
   function syncUI() {
     var p = current;
     var d = dive(p);
 
-    // km + depth readout: 0 -> 18 km at the bottom -> 21.1 at the surface
-    var km, depth;
-    if (p <= 0.74) {
-      var x = p / 0.74;
-      km = 18 * x;
-      depth = Math.round(840 * d);
-    } else {
-      var y = (p - 0.74) / 0.26;
-      km = 18 + 3.1 * y;
-      depth = Math.round(840 * d);
-    }
+    var km = p <= 0.74 ? 18 * (p / 0.74) : 18 + 3.1 * ((p - 0.74) / 0.26);
     hudKm.textContent = km.toFixed(1) + ' KM';
-    hudDepth.textContent = depth + ' M';
+    hudDepth.textContent = Math.round(840 * d) + ' M';
     railFill.style.height = Math.min(100, (p / 0.74) * 100) + '%';
 
     for (var i = 0; i < chapters.length; i++) {
@@ -597,60 +440,43 @@
       var from = parseFloat(el.dataset.from);
       var to = parseFloat(el.dataset.to);
       var span = to - from;
-      var o = 0;
       var isLast = i === chapters.length - 1;
+      var o = 0;
       if (p >= from && p <= to) {
         var inn = (p - from) / (span * 0.16);
         var out = isLast ? 1 : (to - p) / (span * 0.22);
         o = Math.max(0, Math.min(1, inn, out));
         o = o * o * (3 - 2 * o);
       }
-      if (el.classList.contains('chapter--final')) {
-        el.style.bottom = (15 + 31 * (1 - d)).toFixed(2) + 'vh';
-      }
+      if (isLast) el.style.bottom = (10 + 26 * (1 - d)).toFixed(2) + 'vh';
       el.style.opacity = o.toFixed(3);
-      el.style.transform = 'translate3d(0,' + ((1 - o) * 16).toFixed(1) + 'px,0)';
+      el.style.transform = 'translate3d(0,' + ((1 - o) * 14).toFixed(1) + 'px,0)';
       el.dataset.active = o > 0.5 ? '1' : '0';
-
-      // text flips from ink to white as the water rises past it
-      var r = el.getBoundingClientRect();
-      var anchor = r.top + r.height * 0.42;
-      var skyF = anchor < lastHorizon + 24 ? 1 : 0;
-      el.style.setProperty('--fg', 'rgb(' + Math.round(255 + (11 - 255) * skyF) + ',' + Math.round(255 + (30 - 255) * skyF) + ',' + Math.round(255 + (48 - 255) * skyF) + ')');
-      el.style.setProperty('--mute', 'rgba(' + Math.round(255 + (74 - 255) * skyF) + ',' + Math.round(255 + (93 - 255) * skyF) + ',' + Math.round(255 + (110 - 255) * skyF) + ',' + (0.76 + 0.18 * skyF).toFixed(2) + ')');
-      el.style.setProperty('--accent-c', skyF > 0.55 ? '#2C7FB8' : '#7FD3F7');
-      var sh = skyF >= 1 ? 'none' : '0 2px 36px rgba(3,14,24,0.38)';
-      el.style.setProperty('--sh', sh);
-      el.style.setProperty('--sh2', skyF >= 1 ? 'none' : '0 1px 16px rgba(3,14,24,0.4)');
     }
-
-    hint.style.opacity = p < 0.03 ? '1' : '0';
   }
 
-  function onScroll() {
-    if (frozen !== null) { target = current = frozen; return; }
-    var max = document.documentElement.scrollHeight - window.innerHeight;
-    target = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+  function frame() {
+    if (frozen === null) current += (target - current) * (reduced ? 1 : 0.085);
+    if (Math.abs(target - current) < 0.0004) current = target;
+    paint(current, performance.now());
+    syncUI();
+    raf = requestAnimationFrame(frame);
   }
 
-  function init() {
-    resize();
-    seedParticles();
-    onScroll();
-    var loadP = new URLSearchParams(location.search).get('p');
-    if (loadP !== null) {
-      // frozen progress for design review, e.g. ocean.html?p=0.4
-      frozen = Math.min(1, Math.max(0, parseFloat(loadP) || 0));
-      target = current = frozen;
-    } else {
-      current = target;
-    }
-    frame(performance.now());
+  var qs = new URLSearchParams(location.search);
+  if (qs.has('p')) {
+    frozen = Math.max(0, Math.min(1, parseFloat(qs.get('p')) || 0));
+    current = target = frozen;
+    document.documentElement.style.overflow = 'hidden';
+  } else {
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    target = current = readProgress();
   }
 
-  window.addEventListener('resize', function () { resize(); seedParticles(); });
-  window.addEventListener('scroll', onScroll, { passive: true });
-  init();
+  paint(current, performance.now());
+  syncUI();
+  raf = requestAnimationFrame(frame);
 })();
 </script>
 </body>
