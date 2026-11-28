@@ -1202,11 +1202,399 @@
     /* =================================================== */
     /* PRINT                                              */
     /* =================================================== */
+
+    /* =================================================== */
+    /* V9 · LIGHT / DARK RHYTHM                            */
+    /* sections take the full measure, scale drops to 96px */
+    /* =================================================== */
+    .v4-plan, .v4-race, .v4-band, .v4-tools, .v4-brand, .v4-final { padding: 96px 0; }
+    @media (min-width: 1024px) {
+      .v4-plan, .v4-race, .v4-band, .v4-tools, .v4-brand, .v4-final { padding: 112px 0; }
+    }
+    .v7-hero { padding: 56px 0 64px; }
+
+    /* shared eyebrow + headline scale */
+    .v4-plan-eyebrow, .v4-race-eyebrow, .v4-band-eyebrow, .v4-tools-eyebrow, .v4-final-eyebrow {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      margin: 0 0 16px;
+    }
+
+    /* ---------- 03 PLAN · dark ---------- */
+    .v4-plan {
+      background: #102A43;
+      border-top: none;
+      color: #FFFFFF;
+    }
+    .v4-plan-eyebrow { color: #42A5E8; }
+    .v4-plan-grid { display: grid; grid-template-columns: 1fr; gap: 40px; }
+    @media (min-width: 900px) {
+      .v4-plan-grid { grid-template-columns: 0.82fr 1.18fr; gap: 80px; align-items: start; }
+    }
+    .v4-plan-distance {
+      font-size: clamp(64px, 9vw, 116px);
+      font-weight: 800;
+      letter-spacing: -0.06em;
+      line-height: 0.82;
+      color: #FFFFFF;
+      margin: 0 0 20px;
+    }
+    .v4-plan-distance-unit {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      color: #42A5E8;
+      margin-left: 8px;
+      vertical-align: super;
+    }
+    .v4-plan-headline {
+      font-size: clamp(22px, 2.2vw, 30px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.12;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      margin: 0 0 20px;
+    }
+    .v4-plan-note {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #8FB8D8;
+      max-width: 34ch;
+      margin: 0;
+    }
+    .v4-plan-route {
+      display: grid;
+      grid-template-columns: 1fr;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .v4-plan-route::before, .v4-plan-stage::before { content: none; }
+    .v4-plan-stage {
+      padding: 26px 0 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      border-right: none;
+    }
+    .v4-plan-stage:last-child { border-bottom: 1px solid rgba(255, 255, 255, 0.16); }
+    .v4-plan-stage-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #42A5E8;
+      margin: 0 0 10px;
+    }
+    .v4-plan-stage-title {
+      font-size: clamp(30px, 3.4vw, 44px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      margin: 0 0 16px;
+    }
+    .v4-plan-stage-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .v4-plan-stage-km {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      color: #FFFFFF;
+      margin: 0;
+    }
+    .v4-plan-stage-target {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #8FB8D8;
+      border-top: none;
+      padding-top: 0;
+      margin: 0;
+    }
+
+    /* ---------- 04 RACE · light, two columns ---------- */
+    .v4-race { background: #F7FAFC; border-top: none; }
+    .v4-race-grid { display: grid; grid-template-columns: 1fr; gap: 32px; }
+    @media (min-width: 900px) {
+      .v4-race-grid { grid-template-columns: 300px 1fr; gap: 64px; align-items: start; }
+      .v4-race-lead { position: sticky; top: 96px; }
+    }
+    .v4-race-eyebrow { color: #42A5E8; }
+    .v4-race-headline {
+      font-size: clamp(28px, 2.9vw, 38px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: #102A43;
+      margin: 0 0 16px;
+      max-width: none;
+    }
+    .v4-race-note {
+      font-size: 13px;
+      line-height: 1.6;
+      color: #607080;
+      max-width: 30ch;
+      margin: 0;
+    }
+    .v4-race-progress { padding-left: 0; }
+    .v4-race-progress::before { content: none; }
+    .v4-race-stop {
+      display: grid;
+      grid-template-columns: 74px 1fr auto;
+      gap: 20px;
+      align-items: baseline;
+      padding: 20px 0;
+      border-top: 1px solid #D9E6EF;
+    }
+    .v4-race-stop:last-child { border-bottom: 1px solid #D9E6EF; }
+    .v4-race-stop-dot { display: none; }
+    .v4-race-stop-marker {
+      font-family: 'Inter', sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #102A43;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+    .v4-race-stop-marker-unit {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: #92A4B2;
+      margin-left: 3px;
+    }
+    .v4-race-stop.is-finish .v4-race-stop-marker { color: #42A5E8; }
+    .v4-race-stop-label {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #92A4B2;
+      margin: 0 0 5px;
+    }
+    .v4-race-stop-quote {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: #102A43;
+      margin: 0;
+      line-height: 1.35;
+    }
+    .v4-race-stop.is-finish .v4-race-stop-quote { color: #2C8FCC; }
+    .v4-race-stop-time {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 600;
+      color: #607080;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    @media (max-width: 560px) {
+      .v4-race-stop { grid-template-columns: 68px 1fr; gap: 12px 14px; row-gap: 4px; }
+      .v4-race-stop-marker { font-size: 23px; }
+      .v4-race-stop-time { grid-column: 2; font-size: 12px; }
+      .v4-race-stop-quote { font-size: 15px; }
+    }
+
+    /* ---------- 04B BAND · dark ---------- */
+    .v4-band {
+      background: #0B1E30;
+      border-top: none;
+      color: #FFFFFF;
+    }
+    .v4-band-grid-wrap { display: grid; grid-template-columns: 1fr; gap: 36px; }
+    @media (min-width: 900px) {
+      .v4-band-grid-wrap { grid-template-columns: 340px 1fr; gap: 56px; align-items: start; }
+    }
+    .v4-band-eyebrow { color: #42A5E8; }
+    .v4-band-headline {
+      font-size: clamp(24px, 2.4vw, 32px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: #FFFFFF;
+      margin: 0 0 14px;
+      max-width: none;
+    }
+    .v4-band-sub {
+      font-size: 13px;
+      line-height: 1.6;
+      color: #8FB8D8;
+      max-width: 34ch;
+      margin: 0 0 24px;
+    }
+    .v4-band-actions { margin-top: 0; gap: 12px; flex-direction: column; align-items: flex-start; }
+    .v4-band-btn {
+      background: #FFFFFF;
+      color: #0B1E30;
+      border-color: #FFFFFF;
+      padding: 11px 18px;
+    }
+    .v4-band-btn:hover { background: #42A5E8; border-color: #42A5E8; color: #FFFFFF; }
+    .v4-band-note { font-size: 11px; color: #8FB8D8; }
+    .v4-band-grid {
+      grid-template-columns: repeat(3, 1fr);
+      max-width: none;
+      gap: 1px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    @media (min-width: 700px) {
+      .v4-band-grid { grid-template-columns: repeat(7, 1fr); }
+    }
+    .v4-band-cell { background: #0B1E30; padding: 9px 10px 10px; }
+    .v4-band-km { color: #6E8CA6; font-size: 8px; letter-spacing: 0.14em; }
+    .v4-band-time { color: #FFFFFF; font-size: 13px; }
+    .v4-band-cell.is-finish { background: #42A5E8; }
+    .v4-band-cell.is-finish .v4-band-km { color: rgba(255, 255, 255, 0.85); }
+    .v4-band-cell.is-finish .v4-band-time { color: #FFFFFF; }
+
+    /* ---------- 05 TOOLS · light ---------- */
+    .v4-tools { background: #FFFFFF; border-top: none; }
+    .v4-tools-eyebrow { color: #42A5E8; }
+    .v4-tools-headline {
+      font-size: clamp(26px, 3vw, 40px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: #102A43;
+      margin: 0 0 32px;
+    }
+    .v4-tool-row-link { padding: 22px 0; }
+    @media (min-width: 900px) {
+      .v4-tool-row-link { grid-template-columns: 48px 1fr 320px 24px; }
+    }
+
+    /* ---------- 06 + 07 · one dark closing block ---------- */
+    .v4-brand {
+      background: #102A43;
+      border-top: none;
+      padding-bottom: 24px;
+    }
+    .v4-brand-18 { color: #FFFFFF; font-size: clamp(88px, 13vw, 168px); }
+    .v4-brand-pace { color: #8FB8D8; }
+    .v4-brand-line { color: #FFFFFF; font-size: clamp(26px, 4vw, 52px); }
+    .v4-final {
+      background: #102A43;
+      border-top: none;
+      padding-top: 0;
+    }
+    .v4-final-eyebrow { color: #42A5E8; }
+    .v4-final-headline { color: #FFFFFF; font-size: clamp(30px, 4.4vw, 60px); }
+    .v4-final-stat-num { color: #FFFFFF; }
+    .v4-final-stat-unit { color: #8FB8D8; }
+    .v4-final-cta {
+      background: #FFFFFF;
+      color: #102A43;
+    }
+    .v4-final-cta:hover { background: #42A5E8; color: #FFFFFF; }
+    .v4-final-cta-arrow { color: #42A5E8; }
+    .v4-footer {
+      background: #0B1E30;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      color: #8FB8D8;
+    }
+    .v4-footer a, .v4-footer .nav-link { color: #C9DDEB; }
+    .v4-footer a:hover { color: #FFFFFF; }
+    .v4-nav-logo-mark { color: inherit; }
+
+
+    /* V9 hero hand-off · 2x2 on phones, one row of four at desktop */
+    @media (max-width: 899px) {
+      .v7-next-links { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .v7-next-link { justify-content: flex-start; }
+    }
+    /* V9 hero hand-off · one row of four at desktop */
+    @media (min-width: 900px) {
+      .v7-next-links { flex-wrap: nowrap; gap: 6px; }
+      .v7-next-link {
+        flex: 1 1 0;
+        min-width: 0;
+        padding: 9px 10px;
+        font-size: 11px;
+        letter-spacing: 0.01em;
+        white-space: nowrap;
+      }
+      .v7-next-link .v7-next-arrow { display: none; }
+      .v7-next-num { font-size: 8px; margin-right: 4px; }
+    }
+
+    /* V9 closing · brand and final become one two-column spread */
+    .v4-brand .container {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: end;
+    }
+    @media (min-width: 900px) {
+      .v4-brand .container { grid-template-columns: auto 1fr; gap: 64px; }
+      .v4-brand-line { text-align: right; }
+    }
+    .v4-final .container {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: end;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      padding-top: 40px;
+    }
+    @media (min-width: 900px) {
+      .v4-final .container { grid-template-columns: 1.1fr auto; gap: 64px; }
+      .v4-final-side { justify-self: end; text-align: right; }
+      .v4-final-side .v4-final-stats { justify-content: flex-end; }
+    }
+    .v4-final-stats { margin: 20px 0 24px; gap: 40px; }
+    .v4-final-stat-num { font-size: clamp(40px, 5vw, 64px); line-height: 1; }
+    .v4-band-cell { padding: 12px 11px 13px; }
+    .v4-band-time { font-size: 14px; }
+
+    /* anchors clear the fixed nav */
+    #plan, #race, #tools, #pace-band { scroll-margin-top: 76px; }
+
+    /* V9 tools · mobile rows show the description under the title */
+    @media (max-width: 899px) {
+      .v4-tool-row-link {
+        grid-template-columns: 40px 1fr 20px;
+        column-gap: 14px;
+        row-gap: 6px;
+        padding: 20px 0;
+      }
+      .v4-tool-row-num { grid-area: 1 / 1 / 2 / 2; }
+      .v4-tool-row-title { grid-area: 1 / 2 / 2 / 3; }
+      .v4-tool-row-arrow { grid-area: 1 / 3 / 2 / 4; }
+      .v4-tool-row-desc {
+        grid-area: 2 / 2 / 3 / 4;
+        opacity: 1;
+        font-size: 13px;
+        margin-top: 2px;
+      }
+    }
     @media print {
       body { background: white; color: black; font-size: 12pt; }
       .v4-nav, .v7-hero, .v4-plan, .v4-race, .v4-tools, .v4-brand, .v4-final, .v7-next, footer, .no-print { display: none !important; }
-      .v4-band { padding: 0; border-top: 0; }
-      .v4-band-grid { max-width: none; border-color: #999; }
+      .v4-band { padding: 0; border-top: 0; background: #FFFFFF !important; color: #000000 !important; }
+      .v4-band-grid-wrap { display: block !important; }
+      .v4-band-eyebrow, .v4-band-headline, .v4-band-note { color: #000000 !important; }
+      .v4-band-sub { display: none !important; }
+      .v4-band-actions { display: block !important; margin-top: 8pt; }
+      .v4-band-note { display: inline-block !important; font-size: 9pt; color: #333333 !important; }
+      .v4-band-headline { font-size: 15pt; margin-bottom: 10pt; }
+      .v4-band-grid { max-width: none; border-color: #999; background: #999 !important; }
+      .v4-band-cell { background: #FFFFFF !important; }
+      .v4-band-km { color: #333333 !important; }
+      .v4-band-time { color: #000000 !important; }
+      .v4-band-cell.is-finish { background: #EEEEEE !important; }
+      .v4-band-cell.is-finish .v4-band-km,
+      .v4-band-cell.is-finish .v4-band-time { color: #000000 !important; }
     }
     </style>
 </head>
@@ -1354,30 +1742,42 @@
     <!-- ============================================ -->
     <section class="v4-plan" id="plan">
         <div class="container">
-            <div class="v4-plan-distance">21.1<span class="v4-plan-distance-unit">KM</span></div>
-            <h2 class="v4-plan-headline">ONE DISTANCE.<br>THREE PACES.<br>ONE PLAN.</h2>
+            <div class="v4-plan-grid">
+                <div class="v4-plan-lead">
+                    <p class="v4-plan-eyebrow">The Plan</p>
+                    <div class="v4-plan-distance">21.1<span class="v4-plan-distance-unit">KM</span></div>
+                    <h2 class="v4-plan-headline">One distance.<br>Three paces.<br>One plan.</h2>
+                    <p class="v4-plan-note">Three gears, in order. Miss the first one and the other two stop working.</p>
+                </div>
 
-            <div class="v4-plan-route">
-                <article class="v4-plan-stage">
-                    <div class="v4-plan-stage-num">01 · HOLD BACK</div>
-                    <div class="v4-plan-stage-km">0 — 10 KM</div>
-                    <h3 class="v4-plan-stage-title">Hold back.</h3>
-                    <div class="v4-plan-stage-target">5:20 — 5:30 / KM</div>
-                </article>
+                <div class="v4-plan-route">
+                    <article class="v4-plan-stage">
+                        <div class="v4-plan-stage-num">01 · Hold back</div>
+                        <h3 class="v4-plan-stage-title">Hold back.</h3>
+                        <div class="v4-plan-stage-meta">
+                            <span class="v4-plan-stage-km">0 — 10 KM</span>
+                            <span class="v4-plan-stage-target">5:20 — 5:30 / KM</span>
+                        </div>
+                    </article>
 
-                <article class="v4-plan-stage">
-                    <div class="v4-plan-stage-num">02 · SETTLE IN</div>
-                    <div class="v4-plan-stage-km">10 — 18 KM</div>
-                    <h3 class="v4-plan-stage-title">Settle in.</h3>
-                    <div class="v4-plan-stage-target">5:13 / KM</div>
-                </article>
+                    <article class="v4-plan-stage">
+                        <div class="v4-plan-stage-num">02 · Settle in</div>
+                        <h3 class="v4-plan-stage-title">Settle in.</h3>
+                        <div class="v4-plan-stage-meta">
+                            <span class="v4-plan-stage-km">10 — 18 KM</span>
+                            <span class="v4-plan-stage-target">5:13 / KM</span>
+                        </div>
+                    </article>
 
-                <article class="v4-plan-stage">
-                    <div class="v4-plan-stage-num">03 · NOW RACE</div>
-                    <div class="v4-plan-stage-km">18 — 21.1 KM</div>
-                    <h3 class="v4-plan-stage-title">Now race.</h3>
-                    <div class="v4-plan-stage-target">5:13 → FINISH STRONG</div>
-                </article>
+                    <article class="v4-plan-stage">
+                        <div class="v4-plan-stage-num">03 · Now race</div>
+                        <h3 class="v4-plan-stage-title">Now race.</h3>
+                        <div class="v4-plan-stage-meta">
+                            <span class="v4-plan-stage-km">18 — 21.1 KM</span>
+                            <span class="v4-plan-stage-target">5:13 → finish strong</span>
+                        </div>
+                    </article>
+                </div>
             </div>
         </div>
     </section>
@@ -1387,65 +1787,68 @@
     <!-- ============================================ -->
     <section class="v4-race" id="race">
         <div class="container">
-            <p class="v4-race-eyebrow">The Race</p>
-            <h2 class="v4-race-headline">WHAT 1:50 ACTUALLY<br>FEELS LIKE.</h2>
+            <div class="v4-race-grid">
+                <div class="v4-race-lead">
+                    <p class="v4-race-eyebrow">The Race</p>
+                    <h2 class="v4-race-headline">What 1:50<br>actually feels like.</h2>
+                    <p class="v4-race-note">Six checkpoints in order, with the split you should be on when you pass them.</p>
+                </div>
 
-            <div class="v4-race-progress">
+                <div class="v4-race-progress">
+                    <article class="v4-race-stop" data-km="0">
+                        <div class="v4-race-stop-marker">0<span class="v4-race-stop-marker-unit">KM</span></div>
+                        <div class="v4-race-stop-content">
+                            <div class="v4-race-stop-label">Start</div>
+                            <p class="v4-race-stop-quote">Don't chase the clock.</p>
+                        </div>
+                        <div class="v4-race-stop-time" data-cp="0">0:00</div>
+                    </article>
 
-                <article class="v4-race-stop" data-km="0">
-                    <div class="v4-race-stop-dot"></div>
-                    <div class="v4-race-stop-marker">0<span class="v4-race-stop-marker-unit">KM</span></div>
-                    <div class="v4-race-stop-content">
-                        <div class="v4-race-stop-label">Start</div>
-                        <p class="v4-race-stop-quote">Don't chase the clock.</p>
-                    </div>
-                </article>
+                    <article class="v4-race-stop" data-km="5">
+                        <div class="v4-race-stop-marker">5<span class="v4-race-stop-marker-unit">KM</span></div>
+                        <div class="v4-race-stop-content">
+                            <div class="v4-race-stop-label">Find your rhythm</div>
+                            <p class="v4-race-stop-quote">Breathe. Settle. Stay easy.</p>
+                        </div>
+                        <div class="v4-race-stop-time" data-cp="5">26:04</div>
+                    </article>
 
-                <article class="v4-race-stop" data-km="5">
-                    <div class="v4-race-stop-dot"></div>
-                    <div class="v4-race-stop-marker">5<span class="v4-race-stop-marker-unit">KM</span></div>
-                    <div class="v4-race-stop-content">
-                        <div class="v4-race-stop-label">Find Your Rhythm</div>
-                        <p class="v4-race-stop-quote">Breathe. Settle. Stay easy.</p>
-                    </div>
-                </article>
+                    <article class="v4-race-stop" data-km="10">
+                        <div class="v4-race-stop-marker">10<span class="v4-race-stop-marker-unit">KM</span></div>
+                        <div class="v4-race-stop-content">
+                            <div class="v4-race-stop-label">Hold back</div>
+                            <p class="v4-race-stop-quote">Stay patient.</p>
+                        </div>
+                        <div class="v4-race-stop-time" data-cp="10">52:08</div>
+                    </article>
 
-                <article class="v4-race-stop" data-km="10">
-                    <div class="v4-race-stop-dot"></div>
-                    <div class="v4-race-stop-marker">10<span class="v4-race-stop-marker-unit">KM</span></div>
-                    <div class="v4-race-stop-content">
-                        <div class="v4-race-stop-label">Hold Back</div>
-                        <p class="v4-race-stop-quote">Stay patient.</p>
-                    </div>
-                </article>
+                    <article class="v4-race-stop" data-km="15">
+                        <div class="v4-race-stop-marker">15<span class="v4-race-stop-marker-unit">KM</span></div>
+                        <div class="v4-race-stop-content">
+                            <div class="v4-race-stop-label">Stay steady</div>
+                            <p class="v4-race-stop-quote">This is where it gets real.</p>
+                        </div>
+                        <div class="v4-race-stop-time" data-cp="15">1:18:12</div>
+                    </article>
 
-                <article class="v4-race-stop" data-km="15">
-                    <div class="v4-race-stop-dot"></div>
-                    <div class="v4-race-stop-marker">15<span class="v4-race-stop-marker-unit">KM</span></div>
-                    <div class="v4-race-stop-content">
-                        <div class="v4-race-stop-label">Stay Steady</div>
-                        <p class="v4-race-stop-quote">This is where it gets real.</p>
-                    </div>
-                </article>
+                    <article class="v4-race-stop" data-km="18">
+                        <div class="v4-race-stop-marker">18<span class="v4-race-stop-marker-unit">KM</span></div>
+                        <div class="v4-race-stop-content">
+                            <div class="v4-race-stop-label">Now race</div>
+                            <p class="v4-race-stop-quote">Now you race.</p>
+                        </div>
+                        <div class="v4-race-stop-time" data-cp="18">1:33:50</div>
+                    </article>
 
-                <article class="v4-race-stop" data-km="18">
-                    <div class="v4-race-stop-dot"></div>
-                    <div class="v4-race-stop-marker">18<span class="v4-race-stop-marker-unit">KM</span></div>
-                    <div class="v4-race-stop-content">
-                        <div class="v4-race-stop-label">Now Race</div>
-                        <p class="v4-race-stop-quote">Now you race.</p>
-                    </div>
-                </article>
-
-                <article class="v4-race-stop is-finish" data-km="21.1">
-                    <div class="v4-race-stop-dot"></div>
-                    <div class="v4-race-stop-marker">21.1<span class="v4-race-stop-marker-unit">KM</span></div>
-                    <div class="v4-race-stop-content">
-                        <div class="v4-race-stop-label">Finish</div>
-                        <p class="v4-race-stop-quote">Leave nothing.</p>
-                    </div>
-                </article>
-
+                    <article class="v4-race-stop is-finish" data-km="21.1">
+                        <div class="v4-race-stop-marker">21.1<span class="v4-race-stop-marker-unit">KM</span></div>
+                        <div class="v4-race-stop-content">
+                            <div class="v4-race-stop-label">Finish</div>
+                            <p class="v4-race-stop-quote">Leave nothing.</p>
+                        </div>
+                        <div class="v4-race-stop-time" data-cp="21.1">1:50:00</div>
+                    </article>
+                </div>
             </div>
         </div>
     </section>
@@ -1455,15 +1858,19 @@
     <!-- ============================================ -->
     <section class="v4-band" id="pace-band">
         <div class="container">
-            <p class="v4-band-eyebrow">Printable Pace Band</p>
-            <h2 class="v4-band-headline">21 splits. Print it. Tape it to your wrist.</h2>
-            <p class="v4-band-sub">Every kilometer of your race, from your target finish. No signup, no app, no watch needed on race day.</p>
+            <div class="v4-band-grid-wrap">
+                <div class="v4-band-lead">
+                    <p class="v4-band-eyebrow">Printable pace band</p>
+                    <h2 class="v4-band-headline">21 splits. Print it. Tape it to your wrist.</h2>
+                    <p class="v4-band-sub">Every kilometer of your race, from your target finish. No signup, no app, no watch needed on race day.</p>
 
-            <div class="v4-band-grid" id="bandGrid" aria-label="Per kilometer split table"></div>
+                    <div class="v4-band-actions">
+                        <button type="button" class="v4-band-btn no-print" data-cta="band_print" onclick="window.print()">Print my pace band</button>
+                        <span class="v4-band-note" id="bandMeta">1:50:00 finish · 5:13 / km · 21.1 km</span>
+                    </div>
+                </div>
 
-            <div class="v4-band-actions">
-                <button type="button" class="v4-band-btn no-print" data-cta="band_print" onclick="window.print()">Print my pace band</button>
-                <span class="v4-band-note" id="bandMeta">1:50:00 finish · 5:13 / km · 21.1 km</span>
+                <div class="v4-band-grid" id="bandGrid" aria-label="Per kilometer split table"></div>
             </div>
         </div>
     </section>
@@ -1542,9 +1949,12 @@
     <!-- ============================================ -->
     <section class="v4-final" id="final-cta">
         <div class="container">
+            <div class="v4-final-lead">
             <p class="v4-final-eyebrow">The Race</p>
             <h2 class="v4-final-headline">You have the time.<br>Now build the race.</h2>
+            </div>
 
+            <div class="v4-final-side">
             <div class="v4-final-stats">
                 <div>
                     <div class="v4-final-stat-num">21.1</div>
@@ -1560,6 +1970,7 @@
                 Build My Race Plan
                 <span class="v4-final-cta-arrow">→</span>
             </a>
+            </div>
         </div>
     </section>
 
@@ -1651,6 +2062,13 @@
             cells += '<div class="v4-band-cell is-finish"><span class="v4-band-km">Finish · 21.1 km</span><span class="v4-band-time">' + formatTimeLong(totalSeconds) + '</span></div>';
             band.innerHTML = cells;
         }
+        // Race rows · split at each checkpoint
+        document.querySelectorAll('.v4-race-stop-time').forEach(el => {
+            const k = parseFloat(el.dataset.cp);
+            if (isNaN(k)) return;
+            el.textContent = formatTimeLong(k >= 21.09 ? totalSeconds : Math.round(pacePerKm * k));
+        });
+
         const bandMeta = document.getElementById('bandMeta');
         if (bandMeta) bandMeta.textContent = formatTimeLong(totalSeconds) + ' finish · ' + km + ' / km · 21.1 km';
     }
