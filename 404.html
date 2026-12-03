@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Page not found | 18pace</title>
+    <meta name="description" content="That page is not here. Five half marathon tools that are: pace calculator, training plan, pace band, gel timing and heart rate zones.">
+    <meta name="robots" content="noindex, follow">
+    <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+
+    <link rel="stylesheet" href="/assets/design-system.css">
+    <link rel="stylesheet" href="/assets/article.css">
+
+    <style>
+      /* the hero already ends on a rule; do not stack another 96px above the list */
+      #not-found .section-tools { padding-top: var(--space-7); }
+    </style>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <a href="#not-found" class="skip-link">Skip to content</a>
+
+    <!-- NAV -->
+    <nav class="nav" aria-label="Main">
+        <div class="container nav-inner">
+            <a href="/" class="nav-logo" aria-label="18pace home">
+                <span class="nav-logo-mark">18</span>
+                <span>pace</span>
+            </a>
+            <div class="nav-links">
+                <a href="/" class="nav-link">Pace Calculator</a>
+                <a href="/sub-1-50-half-marathon-training-plan" class="nav-link">Sub 1:50 Plan</a>
+                <a href="/half-marathon-pace-band" class="nav-link">Pace Band</a>
+                <a href="/gel-nutrition" class="nav-link">Gel Timing</a>
+                <a href="/heart-rate-zones" class="nav-link">HR Zones</a>
+            </div>
+            <a href="/training-plan" class="nav-cta">Generate My Plan <span class="nav-cta-arrow">&rarr;</span></a>
+
+            <button class="nav-mobile" aria-label="Toggle menu" aria-expanded="false" onclick="toggleMobileMenu()">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="17" y2="6"/><line x1="3" y1="14" x2="17" y2="14"/></svg>
+            </button>
+        </div>
+
+        <div class="nav-mobile-menu" id="mobile-menu" aria-label="Mobile menu">
+            <a href="/" class="nav-link">Pace Calculator</a>
+            <a href="/sub-1-50-half-marathon-training-plan" class="nav-link">Sub 1:50 Plan</a>
+            <a href="/half-marathon-pace-band" class="nav-link">Pace Band</a>
+            <a href="/gel-nutrition" class="nav-link">Gel Timing</a>
+            <a href="/heart-rate-zones" class="nav-link">HR Zones</a>
+            <a href="/training-plan" class="btn btn-primary mt-3" onclick="toggleMobileMenu()">Generate My Plan &rarr;</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container">
+            <p class="eyebrow hero-trust">Error 404</p>
+            <h1 class="text-display hero-headline">This split<br><span style="color: var(--color-text-muted)">does not exist.</span></h1>
+            <p class="hero-sub">The page you asked for is not here. Either it moved, or a link somewhere still points at an address that was retired. Five pages that do exist:</p>
+        </div>
+    </header>
+
+    <main id="not-found">
+        <section class="section-tools">
+            <div class="container">
+                <ol class="tool-list">
+                    <li class="tool-item">
+                        <div class="tool-num">01</div>
+                        <div><h3>Pace Calculator</h3><p>Per-kilometre and per-mile splits for any target finish time.</p></div>
+                        <a href="/" class="tool-link">Calculate &rarr;</a>
+                    </li>
+                    <li class="tool-item">
+                        <div class="tool-num">02</div>
+                        <div><h3>Sub 1:50 Training Plan</h3><p>The twelve weeks written out, built around fragmented time.</p></div>
+                        <a href="/sub-1-50-half-marathon-training-plan" class="tool-link">Read &rarr;</a>
+                    </li>
+                    <li class="tool-item">
+                        <div class="tool-num">03</div>
+                        <div><h3>Plan Generator</h3><p>Twelve weeks from your weekly mileage and longest run.</p></div>
+                        <a href="/training-plan" class="tool-link">Build &rarr;</a>
+                    </li>
+                    <li class="tool-item">
+                        <div class="tool-num">04</div>
+                        <div><h3>Printable Pace Band</h3><p>21 splits and four checkpoints on one A4 page.</p></div>
+                        <a href="/half-marathon-pace-band" class="tool-link">Print &rarr;</a>
+                    </li>
+                    <li class="tool-item">
+                        <div class="tool-num">05</div>
+                        <div><h3>Gel &amp; Heart Rate</h3><p>Fuel schedule, and the zones that stop you starting too fast.</p></div>
+                        <a href="/gel-nutrition" class="tool-link">Build &rarr;</a>
+                    </li>
+                </ol>
+                <p class="text-muted mt-5" style="font-size: var(--text-small);">If you arrived from a link on another site, that link is out of date. Everything now lives at 18pace.com, without the .html at the end.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer style="border-top: 1px solid var(--color-border); padding: var(--space-7) 0 var(--space-6); background: var(--color-bg);">
+        <div class="container">
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-5); justify-content: space-between; align-items: flex-start;">
+                <div>
+                    <div class="nav-logo">
+                        <span class="nav-logo-mark">18</span>
+                        <span>pace</span>
+                    </div>
+                    <p style="font-size: var(--text-small); color: var(--color-text-muted); margin-top: var(--space-3); max-width: 360px; line-height: 1.5;">Built by an actual sub-1:50 finisher.<br>Run smarter. Race better.</p>
+                </div>
+                <nav aria-label="Footer" style="display: flex; gap: var(--space-7); flex-wrap: wrap;">
+                    <div>
+                        <p class="eyebrow" style="margin-bottom: var(--space-3);">Tools</p>
+                        <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: var(--space-2); font-size: var(--text-small);">
+                            <li><a href="/" class="nav-link">Pace Calculator</a></li>
+                            <li><a href="/training-plan" class="nav-link">Plan Generator</a></li>
+                            <li><a href="/half-marathon-pace-band" class="nav-link">Pace Band</a></li>
+                            <li><a href="/gel-nutrition" class="nav-link">Gel Timing</a></li>
+                            <li><a href="/treadmill-pace" class="nav-link">Treadmill Pace</a></li>
+                            <li><a href="/heart-rate-zones" class="nav-link">HR Zones</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p class="eyebrow" style="margin-bottom: var(--space-3);">Guides</p>
+                        <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: var(--space-2); font-size: var(--text-small);">
+                            <li><a href="/sub-1-50-half-marathon-training-plan" class="nav-link">Sub 1:50 Plan</a></li>
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+            <div style="margin-top: var(--space-6); padding-top: var(--space-4); border-top: 1px solid var(--color-border-subtle); display: flex; flex-wrap: wrap; gap: var(--space-3); justify-content: space-between; font-size: var(--text-tiny); color: var(--color-text-muted);">
+                <span>&copy; 2026 18pace &middot; Free forever</span>
+                <span>Made for runners chasing a number.</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    function toggleMobileMenu() {
+        const menu = document.getElementById('mobile-menu');
+        if (!menu) return;
+        menu.classList.toggle('is-open');
+        const btn = document.querySelector('.nav-mobile');
+        if (btn) btn.setAttribute('aria-expanded', menu.classList.contains('is-open'));
+    }
+    </script>
+
+    <!-- Google tag (gtag.js) · 404 hits tell us which inbound link is broken -->
+    <div style="display:none">
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-W24L7KH2YL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-W24L7KH2YL');
+    </script>
+    </div>
+
+    <script src="/assets/track.js" defer></script>
+</body>
+</html>
