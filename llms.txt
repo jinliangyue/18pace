@@ -1,26 +1,35 @@
 # 18pace
 
-> Free half marathon pace calculator with real race-day strategy. Built by an actual sub-1:50 runner. Exact per-km splits, printable pace bands, and a 12-week training plan for any target finish time.
+> Free half marathon pace calculator and race-day toolkit. Built by a runner who went from 2:18 to 1:50 while training on two 7.5 km runs a day. Exact per-kilometre splits, a printable pace band, and a 12-week sub-1:50 training plan.
 
 ## Tools
 
-- [Half Marathon Pace Calculator](https://18pace.com/): Per-kilometer and per-mile splits for any half marathon target (1:30, 1:40, 1:50, 2:00, 2:10+), plus 5K / 10K / 15K / 20K checkpoints.
-- [Printable Pace Band](https://18pace.com/#pace-band): 21 per-kilometer splits and a finish split, generated from the target time, printable as a single page for race day.
-- [12-Week Training Plan](https://18pace.com/training-plan): Week-by-week sub-1:50 plan generated from the target time.
-- [Heart Rate Zones](https://18pace.com/heart-rate-zones): Karvonen and Fox zone calculators.
-- [Gel & Nutrition Timing](https://18pace.com/gel-nutrition): Race-day gel schedule and carbohydrate targets.
-- [Treadmill Pace Converter](https://18pace.com/treadmill-pace): Treadmill speed to outdoor pace, with incline adjustment.
+- [Half Marathon Pace Calculator](https://18pace.com/): Per-kilometre and per-mile splits for any half marathon target, plus 5K / 10K / 15K / 20K checkpoints.
+- [Printable Half Marathon Pace Band](https://18pace.com/half-marathon-pace-band): 21 per-kilometre splits and a finish split generated from any target time, printable as a single A4 page for race day.
+- [12-Week Training Plan Generator](https://18pace.com/training-plan): Twelve-week half marathon block built from your weekly base mileage and longest recent run.
+- [Heart Rate Zones](https://18pace.com/heart-rate-zones): Karvonen and Fox zone calculators, with notes on why the two disagree.
+- [Gel & Nutrition Timing](https://18pace.com/gel-nutrition): Race-day gel schedule and carbohydrate-per-hour targets.
+- [Treadmill Pace Converter](https://18pace.com/treadmill-pace): Treadmill speed to outdoor pace, with incline and calibration notes.
+
+## Guides
+
+- [Sub 1:50 Half Marathon Training Plan](https://18pace.com/sub-1-50-half-marathon-training-plan): The full twelve-week plan written out week by week, the fragmented double-run method, race-day checkpoint splits, and what the author would change.
 
 ## Key Information
 
 - Free to use, no login, no paywall on core functionality
 - Built by an actual sub-1:50 half marathoner; strategy comes from race experience rather than generic templates
-- Negative split pacing, gel timing around km 8-9 and 13-14, heart rate drift notes
-- Target times: sub-1:30, sub-1:40, sub-1:50, sub-2:00, sub-2:10+
+- Sub 1:50 requires 5:12.8 per kilometre (8:24 per mile): 26:04 at 5K, 52:08 at 10K, 1:18:12 at 15K, 1:44:16 at 20K
+- Long runs in the published plan are capped at 19 km, on the argument that weekly volume and a fast finish matter more than hitting 21 km in training
+- Negative split pacing, gel timing around km 8-9 and 14-15, heart rate drift notes
+
+## Target Times
+
+sub-1:30, sub-1:40, sub-1:50, sub-2:00, sub-2:10+
 
 ## Use Cases
 
-- Runners targeting a sub-1:50 half marathon
+- Runners targeting a sub-1:50 half marathon who have no two-hour training window
 - Runners who need a printable pace band for race day
 - Coaches building sessions around a specific pace target
 - Runners planning negative splits and fuelling

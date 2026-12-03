@@ -1,0 +1,55 @@
+name: weekly metrics
+
+# Why this exists: googleapis.com is blocked from the maintainer's laptop, so the
+# GSC + GA4 pull happens on a runner instead. Output lands in data/metrics.json.
+
+on:
+  schedule:
+    - cron: "0 1 * * 1" # Monday 09:00 Beijing time
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Until the service account is wired up, do not fail loudly every Monday.
+      - name: Check configuration
+        env:
+          KEY: ${{ secrets.GSC_SA_JSON }}
+        run: |
+          if [ -z "$KEY" ]; then
+            echo "::warning::GSC_SA_JSON is not set yet — skipping this run"
+            echo "SKIP=1" >> "$GITHUB_ENV"
+          fi
+
+      - run: pip install --quiet google-auth requests
+        if: env.SKIP != '1'
+
+      - name: Pull Search Console + GA4
+        if: env.SKIP != '1'
+        env:
+          GSC_SA_JSON: ${{ secrets.GSC_SA_JSON }}
+          GA4_PROPERTY_ID: ${{ secrets.GA4_PROPERTY_ID }}
+        run: python3 scripts/pull_metrics.py
+
+      - name: Commit the numbers
+        if: env.SKIP != '1'
+        run: |
+          git config user.name "18pace metrics"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/metrics.json
+          if git diff --staged --quiet; then
+            echo "no change"
+          else
+            git commit -m "data: weekly metrics $(date -u +%F)"
+            git push
+          fi
