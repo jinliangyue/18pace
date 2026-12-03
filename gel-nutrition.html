@@ -13,6 +13,12 @@
     <meta property="og:description" content="Calculate when to take energy gels for sub 1:50 finish. Built from real race-day experience.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://18pace.com/gel-nutrition">
+    <meta property="og:image" content="https://18pace.com/assets/img/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="18pace half marathon pace calculator">
+    <meta property="og:site_name" content="18pace">
+    <meta name="twitter:card" content="summary_large_image">
 
     <link rel="canonical" href="https://18pace.com/gel-nutrition">
 
@@ -34,10 +40,12 @@
     </script>
 
     <link rel="stylesheet" href="/assets/design-system.css">
+    <link rel="stylesheet" href="/assets/article.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 </head>
 
 <body>
@@ -120,7 +128,7 @@
                         </div>
                     </div>
 
-                    <button type="button" onclick="calculateTimeline()" class="btn btn-primary mt-5" style="width: 100%;">
+                    <button type="button" onclick="calculateTimeline()" data-cta="gel_timeline" class="btn btn-primary mt-5" style="width: 100%;">
                         Calculate My Gel Timeline
                         <span class="arrow">→</span>
                     </button>
@@ -131,7 +139,7 @@
                     <p class="text-muted mt-3" id="carbSummary" style="font-size: var(--text-body); line-height: 1.5;"></p>
                     <div id="gelList" class="mt-5"></div>
                     <div class="calc-print">
-                        <button type="button" onclick="window.print()" class="btn btn-outline">Print My Plan <span class="arrow">→</span></button>
+                        <button type="button" onclick="window.print()" data-cta="print_gel" class="btn btn-outline">Print My Plan <span class="arrow">→</span></button>
                     </div>
                 </div>
             </div>
@@ -168,6 +176,43 @@
     </section>
 
     <!-- RELATED TOOLS -->
+    <!-- GUIDE · long-form content -->
+    <section class="section">
+        <div class="container">
+            <article class="art">
+                <h2>Gel timing is arithmetic, not willpower</h2>
+
+                <p>Almost every stomach problem in a half marathon traces back to one of two things: taking fuel too late, or taking it without water. Not the brand, not the flavour, not the number of gels. The timing and the fluid.</p>
+
+                <h3>The number that matters is grams per hour</h3>
+
+                <p>The useful range is roughly 30 to 60 grams of carbohydrate per hour for a half marathon, and most gels deliver 20 to 25 grams. That means one gel every 35 to 45 minutes is a defensible default, and the 90-minute-plus range is where people start under-fuelling without noticing, because the deficit shows up as a fade at 17 km rather than as hunger.</p>
+
+                <p>Above 60 grams per hour you are in territory that needs a trained gut. If you have never practised it, the third gel is not free energy, it is a coin flip.</p>
+
+                <h3>The first gel goes in earlier than feels right</h3>
+
+                <p>A common mistake is waiting until you feel the need. By then you are already down the carbohydrate you were trying to protect, and the gel takes 10 to 15 minutes to do anything. For a 1:50 half, a first gel at 40 to 45 minutes (around 8 km) and a second at 70 to 80 minutes (around 14 km) covers the race; a third around 100 minutes is for runners out past 2:10.</p>
+
+                <h3>Water, not sports drink, and about 150 to 250 ml</h3>
+
+                <p>A concentrated gel sitting in an empty stomach is the single most reliable way to feel sick at 15 km. Take it at an aid station and chase it with water. Chasing it with an energy drink raises the concentration further, which is the opposite of what you want.</p>
+
+                <p>The other fluid rule: drink to thirst, not to a schedule, and do not experiment on race day. Whatever you do at 30 km of a long run is what you are allowed to do at 15 km of the race.</p>
+
+                <h3>Caffeine last, and only if you have tested it</h3>
+
+                <p>If you use a caffeinated gel, put it in the second half — around 80 to 100 minutes — where the alertness actually helps. Caffeine does not add carbohydrate and it does raise heart rate, which is unhelpful in the first 5 km of a race you are trying to run evenly.</p>
+
+                <h3>Rehearse it twice before race day</h3>
+
+                <p>Two long runs with the exact gel, the exact flavour and the exact flask is the minimum. Race-day nerves change gastric emptying enough that a gel you tolerated once at home on a quiet morning is not evidence. If a gel makes you sick in training, it will make you sicker at race pace.</p>
+
+                <p>If you cannot tolerate gels at all, chews, a carbohydrate drink and even plain sugar work; the grams per hour is the constraint, and the delivery format is a preference. Build the schedule above from your finish time, then check what pace that finish requires on the <a href="/half-marathon-pace-band">pace band</a> or the <a href="/">pace calculator</a>. If you are still choosing a target time, the <a href="/sub-1-50-half-marathon-training-plan">sub 1:50 plan</a> covers the training side.</p>
+            </article>
+        </div>
+    </section>
+
     <section class="section-tools">
         <div class="container">
             <p class="eyebrow">The toolkit</p>
@@ -217,6 +262,13 @@
                             <!-- /gel-nutrition self-link removed -->
                             <li><a href="/treadmill-pace" class="nav-link">Treadmill Pace</a></li>
                             <li><a href="/heart-rate-zones" class="nav-link">HR Zones</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p class="eyebrow" style="margin-bottom: var(--space-3);">Guides</p>
+                        <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: var(--space-2); font-size: var(--text-small);">
+                            <li><a href="/sub-1-50-half-marathon-training-plan" class="nav-link">Sub 1:50 Plan</a></li>
+                            <li><a href="/half-marathon-pace-band" class="nav-link">Pace Band</a></li>
                         </ul>
                     </div>
                 </nav>
@@ -309,5 +361,6 @@
       gtag('config', 'G-W24L7KH2YL');
     </script>
     </div>
+    <script src="/assets/track.js" defer></script>
 </body>
 </html>

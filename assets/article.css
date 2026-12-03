@@ -1,0 +1,92 @@
+/* ============================================================
+   article.css · long-form prose block for 18pace content pages
+   Opt-in: wrap your copy in <article class="art"> inside a
+   .container. Nothing here leaks outside .art.
+   ============================================================ */
+
+.art { max-width: 720px; margin: 0 auto; }
+
+.art h2 {
+  font-size: clamp(26px, 3vw, 34px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin: 64px 0 16px;
+  font-weight: 800;
+  color: var(--color-text);
+}
+
+.art h2:first-child { margin-top: 0; }
+
+.art h3 {
+  font-size: 19px;
+  line-height: 1.35;
+  margin: 36px 0 10px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.art p, .art li { font-size: 17px; line-height: 1.75; color: var(--color-text); }
+.art p { margin: 0 0 18px; }
+.art ul, .art ol { margin: 0 0 20px; padding-left: 22px; }
+.art li { margin-bottom: 8px; }
+
+.art table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 24px 0 32px;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.art th {
+  text-align: left;
+  padding: 10px 12px 10px 0;
+  border-bottom: 1px solid var(--color-text);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+.art td {
+  padding: 11px 12px 11px 0;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.art td:first-child { font-weight: 600; }
+
+.art .callout {
+  border-left: 2px solid var(--color-accent);
+  padding: 4px 0 4px 20px;
+  margin: 28px 0;
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--color-text);
+}
+
+.art .mono-tag {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin: 0 0 8px;
+}
+
+.art a {
+  color: var(--color-text);
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-underline-offset: 3px;
+}
+.art a:hover { text-decoration-color: var(--color-text); }
+
+.art-faq dt { font-weight: 700; font-size: 17px; margin-top: 26px; color: var(--color-text); }
+.art-faq dd { margin: 8px 0 0; font-size: 16px; line-height: 1.7; color: var(--color-text-muted); }
+
+@media (max-width: 560px) {
+  .art td, .art th { padding-right: 8px; font-size: 13.5px; }
+  .art table { font-size: 13.5px; }
+  .art p, .art li { font-size: 16.5px; }
+}

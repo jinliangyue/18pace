@@ -13,6 +13,12 @@
     <meta property="og:description" content="Calculate your 5 training heart rate zones using Karvonen formula.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://18pace.com/heart-rate-zones">
+    <meta property="og:image" content="https://18pace.com/assets/img/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="18pace half marathon pace calculator">
+    <meta property="og:site_name" content="18pace">
+    <meta name="twitter:card" content="summary_large_image">
 
     <link rel="canonical" href="https://18pace.com/heart-rate-zones">
 
@@ -34,10 +40,12 @@
     </script>
 
     <link rel="stylesheet" href="/assets/design-system.css">
+    <link rel="stylesheet" href="/assets/article.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 </head>
 
 <body>
@@ -111,7 +119,7 @@
                         </div>
                     </div>
 
-                    <button type="button" onclick="calculateZones()" class="btn btn-primary mt-5" style="width: 100%;">
+                    <button type="button" onclick="calculateZones()" data-cta="calc_zones" class="btn btn-primary mt-5" style="width: 100%;">
                         Calculate My Zones
                         <span class="arrow">→</span>
                     </button>
@@ -160,6 +168,41 @@
     </section>
 
     <!-- RELATED TOOLS -->
+    <!-- GUIDE · long-form content -->
+    <section class="section">
+        <div class="container">
+            <article class="art">
+                <h2>Which zone formula should you actually use</h2>
+
+                <p>Every zone calculator is a guess about a number you have not measured. The differences between formulas are smaller than the error in that guess, which is why arguing about Fox versus Tanaka while using an age-based maximum is a waste of energy. Here is the honest ordering.</p>
+
+                <h3>Fox (220 minus age) is a population average, not your maximum</h3>
+
+                <p>The standard error is roughly 10 to 12 beats per minute. That is the difference between zone 2 and zone 4 for a lot of runners. It is fine as a starting point when you know nothing, and it is close to useless for setting training intensity precisely, because being 12 beats wrong moves every boundary.</p>
+
+                <h3>Karvonen is better because it uses your resting heart rate</h3>
+
+                <p>Karvonen works from heart rate reserve — the gap between resting and maximum — rather than from maximum alone. It accounts for fitness, which the age formulas do not: two 30-year-olds with resting rates of 48 and 68 should not have identical zones, and under Karvonen they do not. It still inherits whatever error exists in your maximum.</p>
+
+                <h3>Lactate threshold is better than both, if you will do the test</h3>
+
+                <p>A 30-minute time trial where you take the average heart rate of the last 20 minutes gives you a threshold anchor, and zones built from that are the most defensible thing a self-coached runner can produce without a lab. The cost is one hard session and a bit of honesty about pacing.</p>
+
+                <h3>Zones describe; they do not prescribe</h3>
+
+                <p>This is the part that gets lost. A zone is a label for what your body was doing, not an instruction for what to do next. If zone 2 requires walking to stay inside it, the more likely explanation is that your maximum heart rate is wrong, not that you are unfit. Age formulas routinely under-predict maximum for people who have trained for years.</p>
+
+                <p>Two practical checks that beat any formula. The talk test: easy running should let you speak in full sentences without gasping. The nose test: if you can breathe entirely through your nose at a steady pace, you are almost certainly easy enough. If both say easy and the zone says hard, trust your breathing.</p>
+
+                <h3>What to do with the zones once you have them</h3>
+
+                <p>Use them to keep easy days easy, which is the single most common error in amateur training — most runners do their easy runs in zone 3 and then wonder why the hard sessions feel flat. For a structured block that actually uses this, see the <a href="/sub-1-50-half-marathon-training-plan">sub 1:50 plan</a>. For pacing on the day, the <a href="/half-marathon-pace-band">pace band</a> is more useful than heart rate, because heart rate drifts upward over a half marathon no matter how evenly you run.</p>
+
+                <p>And one thing worth knowing before you trust any of these numbers: heat, caffeine, dehydration and sleep debt all shift heart rate at a fixed pace by more than most zone boundaries are wide.</p>
+            </article>
+        </div>
+    </section>
+
     <section class="section-tools">
         <div class="container">
             <p class="eyebrow">The toolkit</p>
@@ -209,6 +252,13 @@
                             <li><a href="/gel-nutrition" class="nav-link">Gel Timing</a></li>
                             <li><a href="/treadmill-pace" class="nav-link">Treadmill Pace</a></li>
                             <!-- /heart-rate-zones self-link removed -->
+                        </ul>
+                    </div>
+                    <div>
+                        <p class="eyebrow" style="margin-bottom: var(--space-3);">Guides</p>
+                        <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: var(--space-2); font-size: var(--text-small);">
+                            <li><a href="/sub-1-50-half-marathon-training-plan" class="nav-link">Sub 1:50 Plan</a></li>
+                            <li><a href="/half-marathon-pace-band" class="nav-link">Pace Band</a></li>
                         </ul>
                     </div>
                 </nav>
@@ -289,5 +339,6 @@
       gtag('config', 'G-W24L7KH2YL');
     </script>
     </div>
+    <script src="/assets/track.js" defer></script>
 </body>
 </html>

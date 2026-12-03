@@ -13,6 +13,12 @@
     <meta property="og:description" content="Match your outdoor sub-1:50 effort indoors with accurate speed and incline adjustments.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://18pace.com/treadmill-pace">
+    <meta property="og:image" content="https://18pace.com/assets/img/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="18pace half marathon pace calculator">
+    <meta property="og:site_name" content="18pace">
+    <meta name="twitter:card" content="summary_large_image">
 
     <link rel="canonical" href="https://18pace.com/treadmill-pace">
 
@@ -34,10 +40,12 @@
     </script>
 
     <link rel="stylesheet" href="/assets/design-system.css">
+    <link rel="stylesheet" href="/assets/article.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 </head>
 
 <body>
@@ -104,7 +112,7 @@
                         <button type="button" class="calc-quick-btn" onclick="setPace('4:45')">4:45 / km</button>
                     </div>
 
-                    <button type="button" onclick="convertPace()" class="btn btn-primary mt-5" style="width: 100%;">
+                    <button type="button" onclick="convertPace()" data-cta="convert_pace" class="btn btn-primary mt-5" style="width: 100%;">
                         Calculate Treadmill Speed
                         <span class="arrow">→</span>
                     </button>
@@ -162,6 +170,39 @@
     </section>
 
     <!-- RELATED TOOLS -->
+    <!-- GUIDE · long-form content -->
+    <section class="section">
+        <div class="container">
+            <article class="art">
+                <h2>Treadmill pace is not road pace</h2>
+
+                <p>The number on the treadmill console is a belt speed, not a running speed. Between belt calibration error, the missing wind resistance and the fact that you are not propelling your own body weight forward, the same displayed pace can be meaningfully easier or harder than running it outdoors. Treat the console as a relative instrument, not as a race predictor.</p>
+
+                <h3>The 1 percent rule, and where it breaks</h3>
+
+                <p>Setting the belt to 1 percent incline is the standard correction for the missing air resistance, and it is a good default for paces between about 5:00 and 6:30 per kilometre. It is not a law. At very fast paces the correction is larger; at walking and very easy paces it is closer to zero. If you are using the treadmill for easy aerobic running, 0.5 to 1 percent is fine and the exact figure does not matter.</p>
+
+                <p>What matters far more is consistency: pick a setting, keep it for the whole block, and compare treadmill sessions only to other treadmill sessions.</p>
+
+                <h3>Belt calibration drifts more than people think</h3>
+
+                <p>Gym treadmills are serviced on a schedule that has nothing to do with accuracy, and a belt that has stretched can read 2 to 4 percent optimistic. Over a 10 km session that is 25 to 40 seconds of pace you did not actually run. This is why a treadmill session that felt heroic at 4:50 can correspond to 5:00 outdoors, and the confusion is not in your legs.</p>
+
+                <h3>Why the same pace feels harder indoors</h3>
+
+                <p>No air movement. A treadmill in a warm room with no fan puts you at a real thermal disadvantage within 20 minutes, and heart rate drifts upward at a fixed pace. If you use the <a href="/heart-rate-zones">zone calculator</a> to hold an easy effort indoors, expect to see zone 3 heart rates at zone 2 paces on a still, muggy day. That is the room, not your fitness.</p>
+
+                <h3>How to use it for goal-pace work properly</h3>
+
+                <p>Set 1 percent, warm up for 10 minutes, then run the goal-pace block at a belt speed you have already validated outdoors. Do not derive goal pace from the treadmill; derive it from a recent race or a road session, then reproduce it on the belt. The treadmill is excellent for holding an exact pace without traffic, kerbs or GPS drift, which is why it is genuinely useful for the long goal-pace blocks in a <a href="/sub-1-50-half-marathon-training-plan">sub 1:50 build</a>.</p>
+
+                <p>Two practical notes. First, do not hold the handrails — it unloads a surprising amount of body weight and turns a hard session into an easier one. Second, if a session feels impossible at a pace you have run outdoors, suspect the belt or the room before you suspect your fitness.</p>
+
+                <p>For the conversion itself, the calculator above handles speed, incline and distance. For race-day numbers, use the <a href="/half-marathon-pace-band">printable pace band</a>; those splits should always come from road effort, never from a treadmill console.</p>
+            </article>
+        </div>
+    </section>
+
     <section class="section-tools">
         <div class="container">
             <p class="eyebrow">The toolkit</p>
@@ -211,6 +252,13 @@
                             <li><a href="/gel-nutrition" class="nav-link">Gel Timing</a></li>
                             <!-- /treadmill-pace self-link removed -->
                             <li><a href="/heart-rate-zones" class="nav-link">HR Zones</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p class="eyebrow" style="margin-bottom: var(--space-3);">Guides</p>
+                        <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: var(--space-2); font-size: var(--text-small);">
+                            <li><a href="/sub-1-50-half-marathon-training-plan" class="nav-link">Sub 1:50 Plan</a></li>
+                            <li><a href="/half-marathon-pace-band" class="nav-link">Pace Band</a></li>
                         </ul>
                     </div>
                 </nav>
@@ -265,5 +313,6 @@
       gtag('config', 'G-W24L7KH2YL');
     </script>
     </div>
+    <script src="/assets/track.js" defer></script>
 </body>
 </html>

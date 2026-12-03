@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Printable Half Marathon Pace Band — Any Target Time, One Page | 18pace</title>
+    <meta name="description" content="Type a goal finish time and print a single-page pace band with 21 per-kilometre splits plus 5K, 10K, 15K and 20K checkpoints. Free, no signup, no app.">
+    <meta name="keywords" content="printable half marathon pace band, half marathon pace band, pace band generator, half marathon split band, race day pace band">
+    <meta name="author" content="18pace">
+
+    <meta property="og:title" content="Printable Half Marathon Pace Band | 18pace">
+    <meta property="og:description" content="21 splits and four checkpoints on one printable page. Any target finish, no signup.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://18pace.com/half-marathon-pace-band">
+    <meta property="og:image" content="https://18pace.com/assets/img/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="18pace half marathon pace calculator">
+    <meta property="og:site_name" content="18pace">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="canonical" href="https://18pace.com/half-marathon-pace-band">
+
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="ai-content-declaration" content="ai-assisted-content">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Printable Half Marathon Pace Band",
+        "description": "Generate and print a single-page half marathon pace band with per-kilometre splits for any target finish time.",
+        "url": "https://18pace.com/half-marathon-pace-band",
+        "applicationCategory": "HealthApplication",
+        "operatingSystem": "Any",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "creator": {
+            "@type": "Person",
+            "name": "18pace Runner",
+            "description": "Sub-1:50 half marathon finisher"
+        }
+    }
+    </script>
+
+    <link rel="stylesheet" href="/assets/design-system.css">
+    <link rel="stylesheet" href="/assets/article.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+    <style>
+      /* ---------- pace band page · light ---------- */
+      .band-wrap { max-width: 980px; margin: 0 auto; }
+      .band-controls {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 28px;
+        align-items: end;
+        padding: 28px 0 32px;
+        border-bottom: 1px solid var(--color-border);
+        margin-bottom: 32px;
+      }
+      @media (max-width: 720px) {
+        .band-controls { grid-template-columns: 1fr; gap: 22px; }
+      }
+      .band-inputs {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 2px;
+        max-width: 420px;
+      }
+      .band-field {
+        background: var(--color-bg);
+        border: 1px solid var(--color-border);
+        padding: 10px 12px 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .band-field input {
+        font-family: var(--font-mono);
+        font-size: 26px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        border: none;
+        outline: none;
+        background: transparent;
+        color: var(--color-text);
+        width: 100%;
+        padding: 0;
+        -moz-appearance: textfield;
+      }
+      .band-field input::-webkit-outer-spin-button,
+      .band-field input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+      .band-field label {
+        font-family: var(--font-mono);
+        font-size: 9px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--color-text-subtle);
+      }
+      .band-actions { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+      .band-meta {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--color-text-muted);
+      }
+
+      .band-grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 1px;
+        background: var(--color-border);
+        border: 1px solid var(--color-border);
+      }
+      @media (max-width: 720px) {
+        .band-grid { grid-template-columns: repeat(3, 1fr); }
+      }
+      .band-cell {
+        background: #FFFFFF;
+        padding: 11px 11px 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+      }
+      .band-km {
+        font-family: var(--font-mono);
+        font-size: 8px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--color-text-subtle);
+      }
+      .band-time {
+        font-family: var(--font-mono);
+        font-size: 14px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        color: var(--color-text);
+      }
+      .band-cell.is-checkpoint { background: var(--color-bg-elevated); }
+      .band-cell.is-checkpoint .band-km { color: var(--color-accent-hover); }
+      .band-cell.is-finish {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 13px 12px;
+        background: var(--color-dark);
+      }
+      .band-cell.is-finish .band-km { color: rgba(255, 255, 255, 0.8); }
+      .band-cell.is-finish .band-time { color: #FFFFFF; font-size: 16px; }
+
+      .band-note {
+        margin-top: 14px;
+        font-size: 13px;
+        line-height: 1.6;
+        color: var(--color-text-muted);
+      }
+
+      /* ---------- print: only the band, one A4 page ---------- */
+      @media print {
+        @page { size: A4 portrait; margin: 14mm; }
+        .nav, .hero, .art, .section-tools, footer, .band-actions, .no-print { display: none !important; }
+        body { background: #FFFFFF !important; }
+        .section { padding: 0 !important; }
+        .container, .band-wrap { max-width: none !important; padding: 0 !important; }
+        .band-controls { display: block !important; border: none; margin: 0 0 10mm; padding: 0; }
+        .band-inputs { display: none !important; }
+        .band-meta { font-size: 12pt; color: #000 !important; letter-spacing: 0.06em; }
+        .band-grid { border-color: #999 !important; background: #999 !important; }
+        .band-cell { background: #FFFFFF !important; }
+        .band-km { color: #333 !important; }
+        .band-time { color: #000 !important; }
+        .band-cell.is-checkpoint { background: #F0F0F0 !important; }
+        .band-cell.is-finish { background: #E8E8E8 !important; }
+        .band-cell.is-finish .band-km,
+        .band-cell.is-finish .band-time { color: #000 !important; }
+        .band-note { color: #333 !important; font-size: 10pt; }
+      }
+    </style>
+    <style>
+      /* the hero supplies the top gap on content pages; avoid doubling it */
+      .hero + .section { padding-top: 0; }
+    </style>
+    <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+</head>
+
+<body>
+
+    <a href="#band-tool" class="skip-link">Skip to the pace band</a>
+
+    <nav class="nav" aria-label="Main">
+        <div class="container nav-inner">
+            <a href="/" class="nav-logo" aria-label="18pace home">
+                <span class="nav-logo-mark">18</span>
+                <span>pace</span>
+            </a>
+            <div class="nav-links">
+                <a href="/" class="nav-link">Pace Calculator</a>
+                <a href="/sub-1-50-half-marathon-training-plan" class="nav-link">Sub 1:50 Plan</a>
+                <a href="/half-marathon-pace-band" class="nav-link">Pace Band</a>
+                <a href="/gel-nutrition" class="nav-link">Gel Timing</a>
+                <a href="/heart-rate-zones" class="nav-link">HR Zones</a>
+            </div>
+            <a href="/training-plan" class="nav-cta">Generate My Plan <span class="nav-cta-arrow">&rarr;</span></a>
+
+            <button class="nav-mobile" aria-label="Toggle menu" aria-expanded="false" onclick="toggleMobileMenu()">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="17" y2="6"/><line x1="3" y1="14" x2="17" y2="14"/></svg>
+            </button>
+        </div>
+
+        <div class="nav-mobile-menu" id="mobile-menu" aria-label="Mobile menu">
+            <a href="/" class="nav-link">Pace Calculator</a>
+            <a href="/sub-1-50-half-marathon-training-plan" class="nav-link">Sub 1:50 Plan</a>
+            <a href="/training-plan" class="nav-link">Plan Generator</a>
+            <a href="/gel-nutrition" class="nav-link">Gel Timing</a>
+            <a href="/heart-rate-zones" class="nav-link">HR Zones</a>
+            <a href="/training-plan" class="btn btn-primary mt-3" onclick="toggleMobileMenu()">Generate My Plan &rarr;</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container">
+            <div class="band-wrap">
+                <p class="eyebrow hero-trust">Printable &middot; One page &middot; No signup</p>
+                <h1 class="text-display hero-headline">Print your band.<br><span style="color: var(--color-text-muted)">Run your splits.</span></h1>
+                <p class="hero-sub">21 per-kilometre splits and four checkpoints, generated from your target finish time. Tape it to your wrist and stop doing arithmetic at the point where arithmetic stops working.</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="section" id="band-tool">
+        <div class="container">
+            <div class="band-wrap">
+
+                <div class="band-controls no-print">
+                    <div>
+                        <p class="calc-label" style="margin-bottom: 10px;">Target Finish</p>
+                        <div class="band-inputs">
+                            <div class="band-field">
+                                <input type="number" id="hours" value="1" min="0" max="5" aria-label="Hours">
+                                <label for="hours">Hours</label>
+                            </div>
+                            <div class="band-field">
+                                <input type="number" id="minutes" value="50" min="0" max="59" aria-label="Minutes">
+                                <label for="minutes">Minutes</label>
+                            </div>
+                            <div class="band-field">
+                                <input type="number" id="seconds" value="0" min="0" max="59" aria-label="Seconds">
+                                <label for="seconds">Seconds</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="band-actions">
+                        <button type="button" class="btn btn-primary" onclick="window.print()" data-cta="print_band">Print this band <span class="arrow">&rarr;</span></button>
+                        <span class="band-meta" id="bandMeta">1:50:00 finish &middot; 5:13 / km &middot; 21.1 km</span>
+                    </div>
+                </div>
+
+                <div class="band-grid" id="bandGrid" aria-label="Per kilometre split table"></div>
+
+                <p class="band-note">Checkpoints (5K, 10K, 15K, 20K) are shaded. Print at 100% scale, cut along the line, tape the ends together so the band wraps your wrist with the finish time on the outside.</p>
+
+            </div>
+        </div>
+    </main>
+
+    <section class="section">
+        <div class="container">
+            <article class="art">
+                <h2>How to actually use the band</h2>
+
+                <p>A pace band is not a souvenir. It is the only part of your race plan that does not require you to do maths while hypoxic. The whole point is that at 16 km you look at your wrist, not at your watch, because looking at a watch gives you three numbers and a decision, and looking at a band gives you one number and no decision.</p>
+
+                <h3>Where to put it</h3>
+
+                <p>Inside of the wrist, facing you, so you can read it without turning your arm. Some races hand out free bands with a velcro strap — cut the printed strip and slide it into the plastic sleeve. If you are taping it, use waterproof tape and overlap the ends by about 2 cm, because sweat dissolves paper adhesive in about 40 minutes.</p>
+
+                <p>Print at 100 percent scale. Browsers shrink print output by default when a page is wider than the paper, and a band printed at 92 percent has slightly different proportions and looks subtly wrong on the wrist, which is enough to make you distrust it at the one moment you need to trust it.</p>
+
+                <h3>When to look at it</h3>
+
+                <p>Four times. At 5 km, 10 km, 15 km and 20 km. Not every kilometre. The per-kilometre numbers are there so that when you are drifting you can find the next checkpoint and recover, not so that you can micro-manage a 1:50 race into a series of stressful 5-second panics.</p>
+
+                <p>The 5 km split is the one that matters most and the one everyone gets wrong. Almost every blown sub-1:50 attempt has a 5 km split that is 30 to 60 seconds too fast, achieved because it felt easy, and paid for between 16 and 19 km. Your band says what that split should be. Run that number even if it feels embarrassingly slow.</p>
+
+                <h3>If you are running a negative split</h3>
+
+                <p>This band prints even splits, which is the right shape for a first attempt at any time. If your plan is to run the second half faster — which is what a 1:50 build usually ends up doing — use the first 10 km as damage control rather than as a target, and treat the band as a ceiling: you should be behind it at 10 km and ahead of it at 20 km.</p>
+
+                <p>Whichever approach you take, decide before race morning. Changing pacing strategy at 4 km because the crowd is fast is how a 1:50 becomes a 1:54.</p>
+
+                <p>The full split table with per-mile equivalents and a comparison across target times lives on the <a href="/">pace calculator</a>. The training that gets you to these numbers is in the <a href="/sub-1-50-half-marathon-training-plan">sub 1:50 plan</a>.</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="section-tools">
+        <div class="container">
+            <p class="eyebrow">Race day kit</p>
+            <h2 class="mt-3">Everything else you need on the morning.</h2>
+            <ol class="tool-list">
+                <li class="tool-item">
+                    <div class="tool-num">01</div>
+                    <div><h3>Gel &amp; Nutrition Timing</h3><p>Build a fuel schedule from your finish time and body weight.</p></div>
+                    <a href="/gel-nutrition" class="tool-link">Build &rarr;</a>
+                </li>
+                <li class="tool-item">
+                    <div class="tool-num">02</div>
+                    <div><h3>Heart Rate Zones</h3><p>Do not blow the race on an easy start that is not easy.</p></div>
+                    <a href="/heart-rate-zones" class="tool-link">Find zones &rarr;</a>
+                </li>
+                <li class="tool-item">
+                    <div class="tool-num">03</div>
+                    <div><h3>Pace Calculator</h3><p>Per-kilometre and per-mile splits for any target.</p></div>
+                    <a href="/" class="tool-link">Calculate &rarr;</a>
+                </li>
+                <li class="tool-item">
+                    <div class="tool-num">04</div>
+                    <div><h3>Sub 1:50 Plan</h3><p>The twelve weeks that put you on this start line.</p></div>
+                    <a href="/sub-1-50-half-marathon-training-plan" class="tool-link">Read &rarr;</a>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <footer style="border-top: 1px solid var(--color-border); padding: var(--space-7) 0 var(--space-6); background: var(--color-bg);">
+        <div class="container">
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-5); justify-content: space-between; align-items: flex-start;">
+                <div>
+                    <div class="nav-logo">
+                        <span class="nav-logo-mark">18</span>
+                        <span>pace</span>
+                    </div>
+                    <p style="font-size: var(--text-small); color: var(--color-text-muted); margin-top: var(--space-3); max-width: 360px; line-height: 1.5;">Built by an actual sub-1:50 finisher.<br>Run smarter. Race better.</p>
+                </div>
+                <nav aria-label="Footer" style="display: flex; gap: var(--space-7); flex-wrap: wrap;">
+                    <div>
+                        <p class="eyebrow" style="margin-bottom: var(--space-3);">Tools</p>
+                        <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: var(--space-2); font-size: var(--text-small);">
+                            <li><a href="/" class="nav-link">Pace Calculator</a></li>
+                            <li><a href="/training-plan" class="nav-link">Plan Generator</a></li>
+                            <li><a href="/half-marathon-pace-band" class="nav-link">Pace Band</a></li>
+                            <li><a href="/gel-nutrition" class="nav-link">Gel Timing</a></li>
+                            <li><a href="/treadmill-pace" class="nav-link">Treadmill Pace</a></li>
+                            <li><a href="/heart-rate-zones" class="nav-link">HR Zones</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <p class="eyebrow" style="margin-bottom: var(--space-3);">Guides</p>
+                        <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: var(--space-2); font-size: var(--text-small);">
+                            <li><a href="/sub-1-50-half-marathon-training-plan" class="nav-link">Sub 1:50 Plan</a></li>
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+            <div style="margin-top: var(--space-6); padding-top: var(--space-4); border-top: 1px solid var(--color-border-subtle); display: flex; flex-wrap: wrap; gap: var(--space-3); justify-content: space-between; font-size: var(--text-tiny); color: var(--color-text-muted);">
+                <span>&copy; 2026 18pace &middot; Free forever</span>
+                <span>Made for runners chasing a number.</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    function formatTimeLong(totalSeconds) {
+        const h = Math.floor(totalSeconds / 3600);
+        const m = Math.floor((totalSeconds % 3600) / 60);
+        const s = Math.floor(totalSeconds % 60);
+        if (h > 0) return `${h}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+        return `${m}:${s.toString().padStart(2, '0')}`;
+    }
+
+    function formatPace(totalSeconds) {
+        const m = Math.floor(totalSeconds / 60);
+        const s = Math.round(totalSeconds % 60);
+        return `${m}:${s.toString().padStart(2, '0')}`;
+    }
+
+    function renderBand() {
+        const h = parseInt(document.getElementById('hours').value, 10) || 0;
+        const m = parseInt(document.getElementById('minutes').value, 10) || 0;
+        const s = parseInt(document.getElementById('seconds').value, 10) || 0;
+        const total = h * 3600 + m * 60 + s;
+        if (total < 2400) return; // guard against nonsense input
+
+        const pace = total / 21.1;
+        const grid = document.getElementById('bandGrid');
+        const marks = { 5: '5K', 10: '10K', 15: '15K', 20: '20K' };
+
+        let html = '';
+        for (let k = 1; k <= 21; k++) {
+            const cp = marks[k];
+            const cls = 'band-cell' + (cp ? ' is-checkpoint' : '');
+            const label = cp ? `${cp} CHECKPOINT` : `${k} KM`;
+            html += `<div class="${cls}"><span class="band-km">${label}</span><span class="band-time">${formatTimeLong(Math.round(pace * k))}</span></div>`;
+        }
+        html += `<div class="band-cell is-finish"><span class="band-km">FINISH \u00b7 21.1 KM</span><span class="band-time">${formatTimeLong(total)}</span></div>`;
+        grid.innerHTML = html;
+
+        const meta = document.getElementById('bandMeta');
+        if (meta) meta.textContent = `${formatTimeLong(total)} finish \u00b7 ${formatPace(pace)} / km \u00b7 21.1 km`;
+    }
+
+    ['hours', 'minutes', 'seconds'].forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('input', renderBand);
+    });
+
+    function toggleMobileMenu() {
+        const menu = document.getElementById('mobile-menu');
+        if (!menu) return;
+        menu.classList.toggle('is-open');
+        const btn = document.querySelector('.nav-mobile');
+        if (btn) btn.setAttribute('aria-expanded', menu.classList.contains('is-open'));
+    }
+
+    renderBand();
+    </script>
+
+    <!-- GA4 -->
+    <div style="display:none">
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-W24L7KH2YL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-W24L7KH2YL');
+    </script>
+    </div>
+    <script src="/assets/track.js" defer></script>
+</body>
+</html>

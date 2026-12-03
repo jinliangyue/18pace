@@ -5,16 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- SEO TDK -->
-    <title>1:50 Half Marathon Pace Calculator — Sub-1:50 Split Chart & Strategy | 18pace</title>
-    <meta name="description" content="Free 1:50 half marathon pace calculator. Get exact per-km splits, mile splits, and a printable pace band for sub-1:50 finishers. Built by an actual sub-1:50 runner with real race-day data.">
-    <meta name="keywords" content="1:50 half marathon pace, sub 1:50 half marathon, half marathon pace calculator, half marathon split chart, 1 hour 50 min half marathon, printable pace band">
+    <title>Half Marathon Pace Calculator — Per-Km Splits &amp; Printable Pace Band | 18pace</title>
+    <meta name="description" content="Enter any target finish time and get exact per-kilometre splits, a printable pace band, and the pacing strategy a real 2:18-to-1:50 runner used. Free, no signup.">
+    <meta name="keywords" content="half marathon pace calculator, half marathon pace chart, printable pace band, sub 1:50 half marathon, half marathon split chart, negative split pacing">
     <meta name="author" content="18pace">
 
     <!-- Open Graph -->
-    <meta property="og:title" content="1:50 Half Marathon Pace Calculator | 18pace">
-    <meta property="og:description" content="Exact pace splits for sub-1:50 finishers. Built with real race-day experience.">
+    <meta property="og:title" content="Half Marathon Pace Calculator | 18pace">
+    <meta property="og:description" content="Exact splits for any target finish, plus a printable pace band. Built from a real 2:18 to 1:50 build.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://18pace.com">
+    <meta property="og:image" content="https://18pace.com/assets/img/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="18pace half marathon pace calculator">
+    <meta property="og:site_name" content="18pace">
+    <meta name="twitter:card" content="summary_large_image">
 
     <!-- Canonical -->
     <link rel="canonical" href="https://18pace.com/">
@@ -28,8 +34,8 @@
     {
         "@context": "https://schema.org",
         "@type": "WebApplication",
-        "name": "1:50 Half Marathon Pace Calculator",
-        "description": "Calculate exact per-km and per-mile splits for a 1 hour 50 minute half marathon finish.",
+        "name": "Half Marathon Pace Calculator",
+        "description": "Calculate exact per-kilometre splits for any half marathon target finish, with a printable pace band and negative-split race strategy.",
         "url": "https://18pace.com",
         "applicationCategory": "HealthApplication",
         "operatingSystem": "Any",
@@ -1596,7 +1602,34 @@
       .v4-band-cell.is-finish .v4-band-km,
       .v4-band-cell.is-finish .v4-band-time { color: #000000 !important; }
     }
+    /* 2026-12 · word reposition: evidence line + pace band hand-off */
+    .v7-result-source {
+      margin-top: 28px;
+      max-width: 46ch;
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--color-text-muted);
+    }
+    .v7-result-source a {
+      color: var(--color-accent);
+      text-decoration: none;
+      border-bottom: 1px solid currentColor;
+      padding-bottom: 1px;
+    }
+    .v7-result-source a:hover { color: var(--color-accent-hover); }
+
+    .v4-band-link-row { margin-top: 16px; font-size: 13px; }
+    .v4-band-link-row a {
+      color: var(--color-accent);
+      text-decoration: none;
+      border-bottom: 1px solid currentColor;
+    }
+
+    @media print {
+      .v4-band-link-row { display: none !important; }
+    }
     </style>
+    <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 </head>
 
 <body>
@@ -1618,6 +1651,7 @@
                 <a href="#plan" class="v4-nav-link">Plan</a>
                 <a href="#race" class="v4-nav-link">Race</a>
                 <a href="#tools" class="v4-nav-link">Tools</a>
+                <a href="/sub-1-50-half-marathon-training-plan" class="v4-nav-link">Guide</a>
             </div>
 
             <a href="/training-plan" class="v4-nav-cta">
@@ -1636,6 +1670,7 @@
             <a href="#plan" class="v4-nav-link" onclick="toggleV4MobileMenu()">Plan</a>
             <a href="#race" class="v4-nav-link" onclick="toggleV4MobileMenu()">Race</a>
             <a href="#tools" class="v4-nav-link" onclick="toggleV4MobileMenu()">Tools</a>
+            <a href="/sub-1-50-half-marathon-training-plan" class="v4-nav-link" onclick="toggleV4MobileMenu()">Guide</a>
             <a href="/training-plan" class="v4-hero-cta mt-3" onclick="toggleV4MobileMenu()">Build My Race Plan →</a>
         </div>
     </nav>
@@ -1649,9 +1684,9 @@
 
                 <!-- Left · WHY · editorial input -->
                 <div class="v7-hero-input">
-                    <p class="v7-hero-eyebrow">Race Strategy Tool · Half Marathon</p>
+                    <p class="v7-hero-eyebrow">Half Marathon Pace Calculator · Race Strategy</p>
                     <h1 class="v7-hero-headline">Run your next half marathon.</h1>
-                    <p class="v7-hero-sub">Set your target finish. Get the pace. Run the race.</p>
+                    <p class="v7-hero-sub">Set your target finish. Get the pace, then print the band.</p>
 
                     <label class="v7-calc-label" for="hours">Target Finish</label>
                     <div class="v7-calc-inputs">
@@ -1731,6 +1766,8 @@
                             </div>
                         </div>
                     </div>
+
+                    <p class="v7-result-source">The numbers behind this page: 2:18 in 2023 to 1:50, built on two 7.5 km runs a day around a full-time degree. <a href="/sub-1-50-half-marathon-training-plan">Read the 12-week plan &rarr;</a></p>
                 </aside>
 
             </div>
@@ -1868,6 +1905,8 @@
                         <button type="button" class="v4-band-btn no-print" data-cta="band_print" onclick="window.print()">Print my pace band</button>
                         <span class="v4-band-note" id="bandMeta">1:50:00 finish · 5:13 / km · 21.1 km</span>
                     </div>
+
+                    <p class="v4-band-link-row no-print"><a href="/half-marathon-pace-band" data-cta="band_page">Open the full pace band page &mdash; checkpoints, race-day notes, print-ready &rarr;</a></p>
                 </div>
 
                 <div class="v4-band-grid" id="bandGrid" aria-label="Per kilometer split table"></div>
@@ -2004,7 +2043,14 @@
                         <ul>
                             <li><a href="#strategy">Race Strategy</a></li>
                             <li><a href="#plan">Pace Plan</a></li>
-                            <li><a href="#race">Race Feel</a></li>
+                            <li><a href="/half-marathon-pace-band">Printable Pace Band</a></li>
+                        </ul>
+                    </div>
+                    <div class="v4-footer-nav-group">
+                        <h4>Guides</h4>
+                        <ul>
+                            <li><a href="/sub-1-50-half-marathon-training-plan">Sub 1:50 Plan</a></li>
+                            <li><a href="/training-plan">Plan Generator</a></li>
                         </ul>
                     </div>
                 </nav>
@@ -2142,16 +2188,6 @@
     </script>
     </div>
 
-    <!-- CTA attribution · which hero hand-off actually gets clicked -->
-    <script>
-    document.addEventListener('click', function (e) {
-      var link = e.target.closest ? e.target.closest('[data-cta]') : null;
-      if (!link || typeof gtag !== 'function') return;
-      gtag('event', 'cta_click', {
-        cta_id: link.getAttribute('data-cta'),
-        link_url: link.getAttribute('href')
-      });
-    });
-    </script>
+    <script src="/assets/track.js" defer></script>
 </body>
 </html>
