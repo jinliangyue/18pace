@@ -33,3 +33,7 @@ pnpm-lock.yaml
 .env.local
 *.tmp
 *.bak
+
+# Python
+__pycache__/
+*.pyc
