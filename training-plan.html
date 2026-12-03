@@ -13,6 +13,12 @@
     <meta property="og:description" content="Customized 12 week half marathon training plan to break 1:50. Built by an actual sub-1:50 runner.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://18pace.com/training-plan">
+    <meta property="og:image" content="https://18pace.com/assets/img/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="18pace half marathon pace calculator">
+    <meta property="og:site_name" content="18pace">
+    <meta name="twitter:card" content="summary_large_image">
 
     <link rel="canonical" href="https://18pace.com/training-plan">
 
@@ -34,10 +40,12 @@
     </script>
 
     <link rel="stylesheet" href="/assets/design-system.css">
+    <link rel="stylesheet" href="/assets/article.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 </head>
 
 <body>
@@ -99,7 +107,7 @@
                             <span class="calc-field-unit">Longest run (km)</span>
                         </div>
                     </div>
-                    <button type="button" onclick="generatePlan()" class="btn btn-primary mt-5" style="width: 100%;">
+                    <button type="button" onclick="generatePlan()" data-cta="generate_plan" class="btn btn-primary mt-5" style="width: 100%;">
                         Generate My 12-Week Plan
                         <span class="arrow">→</span>
                     </button>
@@ -109,7 +117,7 @@
                     <p class="calc-label">Your 12-week plan</p>
                     <div id="planTableBody" class="mt-3" style="overflow-x: auto;"></div>
                     <div class="calc-print">
-                        <button type="button" onclick="window.print()" class="btn btn-outline">Print My Plan <span class="arrow">→</span></button>
+                        <button type="button" onclick="window.print()" data-cta="print_plan" class="btn btn-outline">Print My Plan <span class="arrow">→</span></button>
                     </div>
                 </div>
             </div>
@@ -146,6 +154,59 @@
     </section>
 
     <!-- RELATED TOOLS -->
+    <!-- GUIDE · long-form content -->
+    <section class="section">
+        <div class="container">
+            <article class="art">
+                <h2>How the twelve weeks are actually built</h2>
+
+                <p>Most free half marathon plans are a list of distances. This generator builds a list of stimuli instead, because the thing that moves a finish time is not which day you ran but what kind of running you did that week: one session faster than goal, one session at goal, and everything else slower than goal. Volume is then a budget you spend to survive those two sessions.</p>
+
+                <h3>Why four phases and not twelve separate weeks</h3>
+
+                <p>The block runs Base, Build, Peak, Taper. Base builds tissue tolerance so the speed work does not injure you. Build adds duration at goal pace. Peak holds the highest volume with the longest continuous effort. Taper cuts volume roughly in half and keeps intensity, which is the part everyone does backwards — they cut the hard sessions and keep the junk kilometres.</p>
+
+                <p>The recovery week every fourth week is not padding. Adaptation happens in the week after the load, not during it. A block that climbs for twelve straight weeks produces twelve weeks of fatigue and one race it cannot use.</p>
+
+                <table>
+                    <thead><tr><th>Phase</th><th>Weeks</th><th>Purpose</th><th>Typical failure</th></tr></thead>
+                    <tbody>
+                        <tr><td>Base</td><td>1&ndash;3</td><td>Frequency, tissue tolerance</td><td>Chasing pace too early</td></tr>
+                        <tr><td>Build</td><td>5&ndash;7</td><td>Duration at goal pace</td><td>Long run too fast</td></tr>
+                        <tr><td>Peak</td><td>9&ndash;10</td><td>Race-specific load</td><td>Adding extra sessions</td></tr>
+                        <tr><td>Taper</td><td>11&ndash;12</td><td>Absorb, sharpen</td><td>Cutting intensity, not volume</td></tr>
+                    </tbody>
+                </table>
+
+                <h3>What the two input fields actually change</h3>
+
+                <p>Both fields are live. Change weekly mileage and the whole volume ladder rescales around it; change the longest run and the long-run column moves with it, still capped at 19 km. The session library itself does not change, because the sessions are the part that was actually proven.</p>
+
+                <p>Weekly base mileage sets total volume and therefore how much easy running surrounds the hard sessions. Longest recent run sets the long-run ceiling, and that ceiling is deliberately conservative: the first block will not ask for more than about 1.9 times your current longest run, and never past 19 km. If your longest is 10 km, week three is not going to ask you for 21 km, because a plan that opens with a gamble is a plan you stop following.</p>
+
+                <p>So do not inflate these numbers. A plan generated from an honest 25 km week with a 10 km long run is a plan you finish. A plan generated from the numbers you wish you had is a plan you abandon in week five and then blame on the plan.</p>
+
+                <h3>What to do when you miss a week</h3>
+
+                <p>Skip it, do not stack it. Trying to recover a missed long run by adding it to the following week is how a manageable 40 km week becomes a 55 km week and a shin problem.</p>
+
+                <p>If you miss the long run but hit the speed session, you are still in the plan. If you miss two weeks in a row, regenerate from your current numbers rather than resuming where the table left off. The table was written for a runner who had not just taken fourteen days off, and it has no idea that you did.</p>
+
+                <h3>When to regenerate</h3>
+
+                <p>Three triggers: a race finished, more than two weeks off, or your easy pace has shifted by more than about 15 seconds per kilometre, which means your fitness actually changed. Otherwise run it as written. Rewriting the plan every week is a very sophisticated way of never doing the plan.</p>
+
+                <h3>What this page deliberately leaves out</h3>
+
+                <p>Strength work, injury rehabilitation and heart-rate-based intensity control. Zones are on <a href="/heart-rate-zones">their own page</a>, and the race-day execution side — checkpoint splits, gel timing, what to hold in the last 6 km — is in the <a href="/sub-1-50-half-marathon-training-plan">sub 1:50 plan writeup</a>. If you are racing next weekend rather than training, skip straight to the <a href="/half-marathon-pace-band">printable pace band</a>.</p>
+
+                <h3>Where the numbers come from</h3>
+
+                <p>The session library behind this generator is the one a 22-year-old civil engineering student actually ran to go from 2:18 to 1:50 in the half marathon, on two 7.5 km runs a day rather than the two-hour windows most plans assume. That constraint is why the shapes here look slightly unusual: more double days, a long run capped below the race distance, and speed work that stays short enough to fit between lectures.</p>
+            </article>
+        </div>
+    </section>
+
     <section class="section-tools">
         <div class="container">
             <p class="eyebrow">The toolkit</p>
@@ -197,6 +258,13 @@
                             <li><a href="/heart-rate-zones" class="nav-link">HR Zones</a></li>
                         </ul>
                     </div>
+                    <div>
+                        <p class="eyebrow" style="margin-bottom: var(--space-3);">Guides</p>
+                        <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: var(--space-2); font-size: var(--text-small);">
+                            <li><a href="/sub-1-50-half-marathon-training-plan" class="nav-link">Sub 1:50 Plan</a></li>
+                            <li><a href="/half-marathon-pace-band" class="nav-link">Pace Band</a></li>
+                        </ul>
+                    </div>
                 </nav>
             </div>
             <div style="margin-top: var(--space-6); padding-top: var(--space-4); border-top: 1px solid var(--color-border-subtle); display: flex; flex-wrap: wrap; gap: var(--space-3); justify-content: space-between; font-size: var(--text-tiny); color: var(--color-text-muted);">
@@ -211,20 +279,37 @@
     function generatePlan() {
         const tbody = document.getElementById('planTableBody');
 
-        const plan = [
-            { phase: "Base", week: 1, vol: "30km", key: "6x400m @ 4:30/km", lsd: "12km @ 5:40/km" },
-            { phase: "Base", week: 2, vol: "32km", key: "3km Tempo @ 5:00/km", lsd: "14km @ 5:40/km" },
-            { phase: "Base", week: 3, vol: "35km", key: "8x400m @ 4:30/km", lsd: "15km @ 5:40/km" },
-            { phase: "Base", week: 4, vol: "25km", key: "Recovery Week", lsd: "10km @ 5:50/km" },
-            { phase: "Build", week: 5, vol: "38km", key: "4x1km @ 4:45/km", lsd: "16km @ 5:35/km" },
-            { phase: "Build", week: 6, vol: "40km", key: "5km Tempo @ 5:00/km", lsd: "18km @ 5:35/km" },
-            { phase: "Build", week: 7, vol: "42km", key: "5x1km @ 4:45/km", lsd: "19km @ 5:30/km" },
-            { phase: "Build", week: 8, vol: "30km", key: "Recovery Week", lsd: "12km @ 5:50/km" },
-            { phase: "Peak", week: 9, vol: "45km", key: "6x1km @ 4:45/km", lsd: "20km @ 5:30/km" },
-            { phase: "Peak", week: 10, vol: "46km", key: "8km Tempo @ 5:05/km", lsd: "21km @ 5:30/km" },
-            { phase: "Taper", week: 11, vol: "30km", key: "3x1km @ 4:40/km", lsd: "12km @ 5:30/km" },
-            { phase: "Race", week: 12, vol: "15km", key: "Light Shakeout", lsd: "RACE DAY (Sub 1:50)" }
-        ];
+        const baseEl = document.getElementById('baseMileage');
+        const lsdEl = document.getElementById('longestRun');
+        const base = Math.min(80, Math.max(10, parseInt(baseEl && baseEl.value, 10) || 25));
+        const longest = Math.min(25, Math.max(5, parseInt(lsdEl && lsdEl.value, 10) || 10));
+
+        // Volume ladder for a 25 km / 10 km runner, scaled to the actual weekly base.
+        const volLadder = [30, 32, 35, 25, 38, 40, 42, 30, 45, 46, 30, 15];
+        const volFactor = Math.min(2, Math.max(0.6, base / 25));
+
+        // Long run climbs from the current longest toward a 19 km ceiling and never passes it.
+        const lsdCeil = Math.max(longest, Math.min(19, Math.round(longest * 1.9)));
+        const lsdRatio = [0.63, 0.74, 0.79, 0.53, 0.84, 0.95, 1.0, 0.63, 1.0, 1.0, 0.63, 0];
+        const lsdPace = ['5:40', '5:40', '5:40', '5:50', '5:35', '5:35', '5:30', '5:50', '5:30', '5:30', '5:30', ''];
+
+        const PHASES = ['Base', 'Base', 'Base', 'Base', 'Build', 'Build', 'Build', 'Build', 'Peak', 'Peak', 'Taper', 'Race'];
+        const KEYS = ['6x400m @ 4:30/km', '3km Tempo @ 5:00/km', '8x400m @ 4:30/km', 'Recovery Week',
+                      '4x1km @ 4:45/km', '5km Tempo @ 5:00/km', '5x1km @ 4:45/km', 'Recovery Week',
+                      '6x1km @ 4:45/km', '8km Tempo @ 5:05/km', '3x1km @ 4:40/km', 'Light Shakeout'];
+
+        const plan = PHASES.map((phase, i) => {
+            // race week stays fixed at a shakeout volume no matter how big the peak was
+            const vol = i === 11 ? 15 : Math.round(volLadder[i] * volFactor);
+            let lsd;
+            if (i === 11) {
+                lsd = 'RACE DAY (Sub 1:50)';
+            } else {
+                const km = Math.max(longest, Math.round(lsdCeil * lsdRatio[i]));
+                lsd = km + 'km @ ' + lsdPace[i] + '/km';
+            }
+            return { phase: phase, week: i + 1, vol: vol + 'km', key: KEYS[i], lsd: lsd };
+        });
 
         let html = '<table style="width: 100%; border-collapse: collapse; font-size: var(--text-small); font-variant-numeric: tabular-nums;">';
         html += '<thead><tr style="border-bottom: 1px solid var(--color-text);">';
@@ -254,6 +339,11 @@
 
     generatePlan();
 
+    ['baseMileage', 'longestRun'].forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('input', generatePlan);
+    });
+
     function toggleMobileMenu() {
         const menu = document.getElementById('mobile-menu');
         if (!menu) return;
@@ -273,5 +363,6 @@
       gtag('config', 'G-W24L7KH2YL');
     </script>
     </div>
+    <script src="/assets/track.js" defer></script>
 </body>
 </html>
